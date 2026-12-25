@@ -12,7 +12,7 @@ Fonctionnalité: Consulter deux familles sans autoriser de transaction
       | lot | produit      | origine | qualité | unité | stock | pas |
       | A   | tomate ronde | Korba   | I       | kg    | 200   | 10  |
       | B   | tomate ronde | Mornag  | I       | kg    | 150   | 10  |
-    Et H est une huile en litres du jeu de données pilote
+    Et H est une huile d’olive vierge en bidons de 5 L avec 40 L disponibles à 12000 millimes par litre
     Et A vaut 2500 millimes par kg avec remises non cumulables de 4 % dès 50 kg et de 8 % dès 100 kg et plancher privé de 2350
     Et B vaut 2400 millimes par kg et le poids de transport de H est distinct de son volume
     Et les ordres, paiements et publications réels sont désactivés
@@ -24,9 +24,10 @@ Fonctionnalité: Consulter deux familles sans autoriser de transaction
     Alors la réponse 200 contient seulement A puis B pour 10 kg chacun et un total de 2 résultats
     Quand il ouvre A via GET /v1/lots/101?quantity=100
     Alors la fiche indique Korba, classe I, disponibilité, pas de 10 kg, prix indicatif par kg, date et fraîcheur
-    Et une invitation à se connecter précède tout achat sans créer d’ordre
+    Et la page HTML du lot A invite à se connecter sans permettre de créer un ordre
     Quand il efface les filtres et recherche une huile en L puis ouvre GET /v1/lots/103
-    Alors le prix est par litre sans assimilation du poids de transport au volume
+    Alors la fiche et le rendu indiquent la catégorie vierge, le conditionnement en bidon et le volume de 5 L
+    Et le prix par défaut vaut 12000 millimes par litre et 60000 millimes pour 5 L sans conversion de poids
     Et ni A ni B ne figure dans cette comparaison
     Et les réponses JSON et HTML ne contiennent ni champ de plancher, adresse exacte, solde, ordre privé ni lien vers un média en quarantaine
 
@@ -48,12 +49,19 @@ Fonctionnalité: Consulter deux familles sans autoriser de transaction
       | justificatif expiré  |
 
   @ACC-02 @api @domaine
-  Scénario: Refuser la publication d’un particulier indépendamment de l’interface
-    Étant donné un particulier authentifié et une fiche de lot syntaxiquement valide
+  Plan du scénario: Refuser une publication sans habilitation indépendamment de l’interface
+    Étant donné un profil authentifié « <profil> » et une fiche de lot valide selon le contrat de publication
     Quand il demande la création via POST /v1/lots puis directement au service métier
-    Alors chaque demande est refusée pour défaut d’habilitation du profil
-    Et le nombre de lots et de publications reste inchangé
+    Alors la réponse HTTP vaut 403 avec {"code":"publication_forbidden"}
+    Et le service refuse la publication pour défaut d’habilitation
+    Et après chaque demande les lots, le stock et les événements de publication restent inchangés
     Et une route absente ou une erreur de validation de la fiche ne valide pas ce cas
+    Exemples:
+      | profil                               |
+      | particulier                          |
+      | professionnel suspendu               |
+      | professionnel au mandat échu         |
+      | professionnel avec mandat achat seul |
 
   @CAT-01 @domaine
   Plan du scénario: Contrôler les justificatifs avant diffusion
@@ -62,10 +70,18 @@ Fonctionnalité: Consulter deux familles sans autoriser de transaction
     Alors le résultat métier est « <résultat> » avec le motif « <motif> »
     Et aucun lot supplémentaire ne paraît dans GET /v1/marche pendant le pilote
     Exemples:
-      | pièce                  | résultat    | motif                  |
-      | absent                 | en contrôle | justificatif manquant  |
-      | expiré depuis hier     | en contrôle | justificatif expiré    |
-      | valable jusqu’à demain | éligible    | aucun blocage métier   |
+      | pièce                           | résultat    | motif                  |
+      | absent                          | en contrôle | justificatif manquant  |
+      | expiré depuis hier              | en contrôle | justificatif expiré    |
+      | expiré à l’instant du contrôle  | en contrôle | justificatif expiré    |
+      | valable jusqu’à demain          | éligible    | aucun blocage métier   |
+
+  @CAT-01 @domaine @tnr
+  Scénario: Réévaluer le mandat malgré un justificatif toujours valide
+    Étant donné un professionnel éligible avec un justificatif valable jusqu’à demain
+    Quand le mandat de vente est révoqué puis le dossier réévalué
+    Alors le contrôle refuse l’action avec un motif de révocation réservé au mandataire
+    Et aucune offre ni aucun lot ne sont créés et aucun événement de publication n’est émis
 
   @PRX-01 @domaine @api
   Plan du scénario: Calculer les paliers de A en millimes hors transport
@@ -76,13 +92,21 @@ Fonctionnalité: Consulter deux familles sans autoriser de transaction
       | kg  | unitaire | total  |
       | 40  | 2500     | 100000 |
       | 50  | 2400     | 120000 |
+      | 60  | 2400     | 144000 |
       | 90  | 2400     | 216000 |
       | 100 | 2350     | 235000 |
+      | 110 | 2350     | 258500 |
+      | 200 | 2350     | 470000 |
 
   @PRX-01 @domaine @api @tnr
-  Scénario: Refuser une fraction de caisse sans arrondir la quantité
-    Quand le visiteur appelle GET /v1/lots/101?quantity=13
+  Plan du scénario: Refuser une quantité invalide sans arrondir ni consommer le stock
+    Quand le visiteur appelle GET /v1/lots/101?quantity=<kg>
     Alors le serveur répond 422 avec {"code":"invalid_parameter","field":"quantity"} sans produire de prix ni modifier le stock
+    Exemples:
+      | kg  |
+      | 0   |
+      | 13  |
+      | 210 |
 
   @UX-01 @web
   Plan du scénario: Retrouver la recherche après une interruption sur mobile et ordinateur
