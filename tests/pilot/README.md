@@ -1,4 +1,4 @@
-﻿# Sprint 1 · #013 · État initial des contrats
+# Sprint 1 · #013 · État initial des contrats
 
 Depuis la racine du dépôt, exécuter `infra/local/.venv/Scripts/python.exe -B -m pytest -q -rs -p no:cacheprovider tests/pilot`. Utiliser le mode d’import pytest standard. Ne jamais comptabiliser un cas ignoré comme une réussite. Pour le passage en recette, exiger zéro cas ignoré et les preuves de chaque contrôle.
 
@@ -14,4 +14,6 @@ L’adaptateur local `sila_pilot_adapter.py` doit fournir le gestionnaire de con
 
 ## Ordre de travail
 
-Pour éviter une dépendance circulaire, distinguer la livraison des tests de leur premier échec fonctionnel. Revoir d’abord les contrats #013. Lors du raccordement des composants #014 à #017, enregistrer par référence le premier échec métier sur une interface appelable, avant la correction. Rejouer après correction puis après refactorisation. Une indisponibilité technique n’est jamais une preuve de défaut métier. Conserver #013 ouvert jusqu’à la décision de revue de ce découpage.
+Pour éviter une dépendance circulaire, distinguer la livraison des tests de leur premier échec fonctionnel. Revoir d’abord les contrats #013. Lors du raccordement des composants #014 à #017, enregistrer par référence le premier échec métier sur une interface appelable, avant la correction. Rejouer après correction puis après refactorisation. Une indisponibilité technique n’est jamais une preuve de défaut métier. QA a confirmé ce découpage. QA conserve la responsabilité du raccordement dans tests/pilot sous réservation exclusive. Les développeurs transmettent les interfaces au fil des tickets. Le jalon de #013 porte sur les contrats soumis à revue. Les preuves de première exécution sont requises sur #015, #016 et #017, puis reprises en #020.
+
+Après revue, sept cas de prix du domaine sont indépendants du transport HTTP. La suite comporte 33 contrôles fonctionnels. La fixture de liste contient quatre lots visibles (A, B, H et le témoin de classe II), avec six autres lots non visibles. Pour chaque lot masqué, répéter deux fois lecture de liste et détail afin de vérifier le décompte et la politique de cache.

@@ -72,11 +72,19 @@ def test_ACC_01_public(pilot):
 def test_ACC_01_private(pilot, state):
     client = pilot.client("visitor")
     hidden = pilot.hidden_id(state)
-    for lot in (hidden, pilot.unknown_id):
-        response = client.get(f"/v1/lots/{lot}?quantity=13")
-        assert response.status_code == 404
-        assert response.json() == {"code": "lot_not_found"}
-        assert "no-store" in response.headers["cache-control"]
+    for _ in range(2):
+        listing = client.get("/v1/marche?size=50")
+        assert listing.status_code == 200
+        assert "no-store" in listing.headers["cache-control"]
+        page = listing.json()
+        ids = [row["id"] for row in page["items"]]
+        assert page["total"] == len(ids) == 4
+        assert hidden not in ids
+        for lot in (hidden, pilot.unknown_id):
+            response = client.get(f"/v1/lots/{lot}?quantity=13")
+            assert response.status_code == 404
+            assert response.json() == {"code": "lot_not_found"}
+            assert "no-store" in response.headers["cache-control"]
 
 
 @pytest.mark.parametrize(
@@ -112,8 +120,12 @@ def test_CAT_01_revocation(pilot):
 
 
 @pytest.mark.parametrize(("kg", "unit", "total"), PRICES)
-def test_PRX_01_prices(pilot, kg, unit, total):
+def test_PRX_01_domain(pilot, kg, unit, total):
     assert pilot.quote(101, kg) == (unit, total)
+
+
+@pytest.mark.parametrize(("kg", "unit", "total"), PRICES)
+def test_PRX_01_http(pilot, kg, unit, total):
     response = pilot.client("visitor").get(f"/v1/lots/101?quantity={kg}")
     assert response.status_code == 200
     result = response.json()
