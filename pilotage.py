@@ -1,4 +1,4 @@
-﻿"""Validate the Sila plan offline. Explicit --publish uses only the local board."""
+"""Validate the Sila plan offline. Explicit --publish uses only the local board."""
 import csv
 import json
 from pathlib import Path
@@ -103,4 +103,3 @@ if __name__=="__main__":
                 cases=", ".join(k for k,v in mapping.items() if v==ref)
                 table.append(f"| #{t['id']:03} | {ref} | {t['agent']} | {t['title'].split(' · ')[-1]} | {cases} |")
             (DOC/"tickets.md").write_text("\n".join(table)+"\n",encoding="utf-8")
-

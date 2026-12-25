@@ -1,4 +1,4 @@
-﻿# Sila · Cahier de démarrage du pilote
+# Sila · Cahier de démarrage du pilote
 
 Révision documentaire v0.1 du 24 décembre 2026. Revue du 25 décembre. Voir [les tickets](tickets.md), [les neuf comptes rendus](revues.txt) et les documents originaux conservés dans le dossier parent. Les 36 empreintes correspondent au registre. Le registre n’a pas été modifié. Les règles retenues dans le cadrage restent distinctes des hypothèses et des autorisations d’exploitation.
 
@@ -46,4 +46,3 @@ Monolithe modulaire proposé avec FastAPI, Jinja2, HTMX, PostgreSQL, SQLAlchemy,
 - Exposer uniquement les champs publics nécessaires, le prix en millimes par unité, le pas, la qualité, la disponibilité, la date et la fraîcheur. Calcul côté serveur. Les attributs spécifiques à une famille et traductions sont à vérifier en migration.
 - Avant les ordres, séparer plan proposé et accord versionné. Ajouter contrôles intertables et grilles non chevauchantes. Tester deux sessions concurrentes, annulation atomique et rejeu idempotent.
 - Les avis sur circuits, rôle contractuel, facturation, garanties, traitement des données, froid et retours restent ouverts. Vérifier également l’indice, l’échéance des limites, les revenus, le contrôle à réception et les recours. Les hypothèses du simulateur ne valent pas validation.
-
