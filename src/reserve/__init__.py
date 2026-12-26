@@ -27,7 +27,7 @@ def install(db):
           goods bigint NOT NULL CHECK(goods>0),
           outbound bigint NOT NULL CHECK(outbound>0),
           inbound bigint NOT NULL CHECK(inbound>0),
-          guarantee bigint NOT NULL CHECK(guarantee>0 AND guarantee*2=outbound+inbound),
+          guarantee bigint NOT NULL CHECK(guarantee>0 AND guarantee=(outbound+inbound+1)/2),
           state text NOT NULL DEFAULT 'reserved',
           created_at timestamptz NOT NULL,
           cancelled_at timestamptz,
@@ -79,8 +79,6 @@ def _validate(plan, now, key):
             for n in (line.unit, line.qty, line.outbound, line.inbound, line.version)
         ):
             raise ValueError("Invalid pilot line")
-        if (line.outbound + line.inbound) % 2:
-            raise ValueError("Odd millime requires review")
         if plan.limit is not None and line.unit > plan.limit:
             raise ValueError("Over limit")
 
@@ -88,7 +86,7 @@ def _validate(plan, now, key):
 def _block(c, eid, plan, now):
     for line in plan.lines:
         held, guaranteed = accounts(eid, line.lot)
-        guarantee = (line.outbound + line.inbound) // 2
+        guarantee = (line.outbound + line.inbound + 1) // 2
         if not move(c, held, plan.buyer, held, line.total, eid) or not move(
             c, guaranteed, line.lot, guaranteed, guarantee, eid
         ):
@@ -150,7 +148,7 @@ def reserve(
         if plan.expires <= now or balance(c, buyer) < plan.total:
             raise ValueError("Expired quote or insufficient funds")
         for line in plan.lines:
-            if balance(c, line.lot) < (line.outbound + line.inbound) // 2:
+            if balance(c, line.lot) < (line.outbound + line.inbound + 1) // 2:
                 raise ValueError("Insufficient guarantee")
         if not timeout:
             eid = execute(_Transaction(c), buyer, key, plan, now)

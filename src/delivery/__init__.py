@@ -35,9 +35,9 @@ def ordinary_return(line: Line) -> ReturnBreakdown:
 def _breakdown(total: int, outbound: int, inbound: int) -> ReturnBreakdown:
     freight = outbound + inbound
     share, remainder = divmod(freight, 2)
-    if remainder or share > total:
+    if share > total:
         raise ValueError("Manual review required")
-    return ReturnBreakdown(share, share, freight, total - share)
+    return ReturnBreakdown(share, share + remainder, freight, total - share)
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,7 @@ Dans un contexte temporaire `db.transactions.sandbox()`, appeler `src.reserve.in
 
 `reserve(db, registry, token, key, plan, now)` renvoie une référence d’exécution. Le moteur vérifie l’acheteur, les liens de contrôle, le plafond et l’échéance. Les vendeurs fictifs A et B ont le même identifiant que leurs lots respectifs. Le contrôle des soldes, la consommation du stock et les écritures de chaque ligne partagent une transaction. Les mouvements monétaires du pilote sont sérialisés par le verrou transactionnel PostgreSQL 33001. Un échec sur B annule également les écritures de A. Les deux comptes de blocage par ligne sont accessibles via `accounts(execution_id, lot_id)`.
 
-Pour 100 kg de A, l’acheteur doit disposer de 253 000 millimes et le vendeur de 15 000. Un millime manquant chez un seul des deux suffit au refus. Un partage comportant un demi-millime exige un arbitrage préalable. Avant réception, `cancel(db, registry, token, execution_id, lot_id, now)` restitue les deux soldes, rétablit le stock de cette ligne et incrémente sa version. Le rejeu d’une annulation déjà effectuée ne produit aucun mouvement.
+Pour 100 kg de A, l’acheteur doit disposer de 253 000 millimes et le vendeur de 15 000. Un millime manquant chez un seul des deux suffit au refus. Le vendeur garantit le millime supplémentaire si la somme des deux trajets est impaire. Avant réception, `cancel(db, registry, token, execution_id, lot_id, now)` restitue les deux soldes, rétablit le stock de cette ligne et incrémente sa version. Le rejeu d’une annulation déjà effectuée ne produit aucun mouvement.
 
 ## Incident simulé
 

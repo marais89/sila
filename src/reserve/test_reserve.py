@@ -120,7 +120,7 @@ def test_timeout_and_compensation(env):
     assert status(db) == (300000, 15000, 0, 350, 0)
 
 
-def test_refuse_stale_odd_or_unauthorized(env):
+def test_refuse_stale_invalid_or_unauthorized(env):
     db, registry, _ = env
     p = plan()
     line = p.lines[0]
@@ -129,7 +129,7 @@ def test_refuse_stale_odd_or_unauthorized(env):
     for bad in [
         replace(p, approved=False),
         replace(p, expires=NOW),
-        replace(p, lines=(replace(line, inbound=12001),)),
+        replace(p, lines=(replace(line, inbound=0),)),
     ]:
         with pytest.raises(ValueError):
             reserve(*env, "req", bad, NOW)

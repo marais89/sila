@@ -4,7 +4,7 @@ Le calcul pur `ordinary_return` utilise les tarifs des deux trajets de la ligne 
 
 ## Recette RET-01
 
-Pour 100 kg de tomates du vendeur A, la réserve acheteur inclut 235 000 millimes de produit et 18 000 d’aller. La grille v3 donne 12 000 pour le trajet inverse. Chaque partie supporte 15 000. La restitution acheteur est de 238 000, portant son disponible de 47 000 à 285 000. La garantie du vendeur couvre sa part. Aucun prix de marchandise n’est versé. Un total impair reste suspendu sans arrondi.
+Pour 100 kg de tomates du vendeur A, la réserve acheteur inclut 235 000 millimes de produit et 18 000 d’aller. La grille v3 donne 12 000 pour le trajet inverse. Chaque partie supporte 15 000. La restitution acheteur est de 238 000, portant son disponible de 47 000 à 285 000. La garantie du vendeur couvre sa part. Aucun prix de marchandise n’est versé. Pour 30 001 millimes, la part acheteur est de 15 000 et la part vendeur de 15 001.
 
 ## Rejeu et contrôle
 
