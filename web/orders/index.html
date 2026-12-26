@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sila · Devis</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f1;--card:white;--ink:#14392d;--sub:#47665a;--border:#ccd9cd;--accent:#086551;--btn:white;--tint:#e7f2e7;font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#101916;--card:#192521;--ink:#f0f7f4;--sub:#c0d0c8;--border:#476557;--accent:#83e3be;--btn:#101916;--tint:#293f35}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,main{max-width:1060px;margin:auto;padding:20px}
+header,.row,.brand,nav,label.choice{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:1.55rem;font-weight:800;letter-spacing:-.03em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.25}
+h2{font-size:1.25rem}
+p,small{color:var(--sub)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:11px 14px;min-height:46px}
+label,button{font-weight:600}
+input,select{width:100%;margin-top:5px}
+button,a{color:var(--accent);cursor:pointer}
+button:hover{background:var(--tint)}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid #d48719;outline-offset:3px}
+.primary{background:var(--accent);border-color:transparent;color:var(--btn);width:100%}
+.primary:hover{background:var(--accent);filter:brightness(.92)}
+.hero{display:flex;align-items:center;gap:20px;padding:24px;border-radius:22px;background:#124c3b;color:white;flex-wrap:wrap}
+.hero p,.hero small{color:#d5eddd}
+.hero .spot{margin-inline-start:auto;border-inline-start:1px solid #77aa8f;padding-inline-start:20px}
+#price{color:#dcf4ac;font-size:1.6rem;display:block}
+#live{font-size:.875rem}
+.columns{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);gap:20px;align-items:start;margin-top:20px}
+.panel{padding:24px;background:var(--card);border-radius:20px;border:1px solid var(--border)}
+.stack{display:grid;gap:16px}
+#lines article{padding-block:14px;border-bottom:1px solid var(--border)}
+#lines .row{margin-top:6px;color:var(--sub)}
+#lines bdi{color:var(--ink)}
+#total{font-size:1.6rem;color:var(--accent)}
+#status,.choice{padding:14px;background:var(--tint);border-radius:12px;color:var(--ink)}
+input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--accent)}
+#tick{width:100%}
+:lang(ar){line-height:1.7}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.panel,.hero{padding:16px}header,main{padding:12px}.hero .spot{margin:0;border:0;padding:0}.hero svg{width:56px;height:56px}nav{gap:8px}header button{padding:8px}}
+</style>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="15" fill="#086551"/><path fill="#def59e" d="M9 29Q12 15 32 10Q37 27 17 32Q18 25 27 17Q18 21 9 29"/><path d="M11 35Q14 30 18 26" stroke="#def59e" stroke-width="2.7" fill="none" stroke-linecap="round"/></svg>Sila</div>
+<nav><button id="reset" data-ar="إعادة الضبط">Réinitialiser</button><button id="lang" data-ar="Français">العربية</button></nav>
+</header>
+<main>
+<section class="hero">
+<svg width="90" height="90" aria-hidden="true" viewBox="0 0 100 100"><ellipse fill="#073527" cx="52" cy="86" rx="40" ry="7"/><path fill="#ff7856" d="M49 25C8 3-9 67 31 84C64 102 105 63 84 32Q72 16 49 25"/><path fill="#da472f" d="M75 26C96 61 47 97 14 60C26 110 117 79 85 33Z"/><path fill="#b9dd73" d="M46 26L26 19L43 32L31 43L51 34L70 43L60 31L75 22L54 25Q55 13 62 8L55 6Z"/><path stroke="#ffb28e" stroke-width="5" stroke-linecap="round" fill="none" d="M20 48Q21 39 27 37"/></svg>
+<div><small data-ar="محاكاة شراء · دون دفع حقيقي">Simulation d’achat · Aucun paiement réel</small><h1 data-ar="طماطم مستديرة">Tomate ronde</h1><p data-ar="الصنف الأول · التسليم في المرسى">Classe I · Livraison à La Marsa</p></div>
+<div class="spot"><small data-ar="سعر الدفعة B للكيلوغرام">Lot B · Prix au kg</small><strong id="price" dir="ltr">…</strong><small id="live" role="status"></small></div>
+</section>
+<div class="columns">
+<section class="panel stack">
+<h2 data-ar="طلب الشراء">Votre demande</h2>
+<form id="request" class="stack">
+<label><span data-ar="الكمية بالكيلوغرام">Quantité en kg</span><input id="qty" type="number" dir="ltr" min="10" max="350" step="10" required value="100"></label>
+<label><span data-ar="البائع">Vendeur</span><select id="lot"><option value="auto" data-ar="اختيار تلقائي">Sélection automatique</option><option value="A" data-ar="الدفعة A · قربة">Lot A · Korba</option><option value="B" data-ar="الدفعة B · مرناق">Lot B · Mornag</option></select></label>
+<label><span data-ar="السعر الأقصى بالدينار للكيلوغرام">Plafond en TND/kg</span><input id="limit" type="text" inputmode="decimal" dir="ltr" placeholder="2,350" pattern="[0-9]{1,7}([.,][0-9]{1,3})?" aria-describedby="hint"></label>
+<small id="hint" data-ar="اختياري، دون النقل. اتركه فارغًا لسعر السوق.">Facultatif, hors transport. Laissez vide pour le prix du marché.</small>
+<button class="primary" id="quote" data-ar="طلب عرض السعر">Obtenir un devis</button>
+</form>
+<button id="tick" data-ar="محاكاة تغيّر سعر B">Simuler une variation du lot B</button>
+</section>
+<section class="panel stack" id="result" tabindex="-1">
+<h2 data-ar="تفاصيل العرض">Détail du devis</h2>
+<p id="status" role="status"></p>
+<div id="summary" class="stack" hidden>
+<div id="lines"></div>
+<div class="row"><strong data-ar="المجموع مع النقل">Total livré</strong><strong id="total" dir="ltr"></strong></div>
+<small data-ar="تكلفة الإرجاع المحتملة غير مشمولة في المجموع.">Les frais de retour éventuels sont exclus du total.</small>
+<div class="row"><span data-ar="المبلغ المحجوز">Réserve simulée</span><bdi id="held"></bdi></div>
+<div class="row"><span data-ar="الرصيد المتاح">Solde disponible</span><bdi id="available"></bdi></div>
+<small id="expiry"></small>
+<label id="agreement" class="choice" hidden><input type="checkbox" id="split"><span data-ar="أوافق على هذا التوزيع بين البائعين والكميات والتكاليف المبينة.">J’accepte cette répartition entre vendeurs, les quantités et les frais indiqués.</span></label>
+<button id="confirm" class="primary" data-ar="تأكيد المحاكاة">Confirmer la simulation</button>
+<button id="cancel" data-ar="إلغاء الأمر">Annuler l’ordre</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+let ar = new URLSearchParams(location.search).get('lang') === 'ar';
+const t = (fr, arabic) => ar ? arabic : fr;
+const money = n => Number.isSafeInteger(n) ? Math.floor(n / 1000) + ',' + String(n % 1000).padStart(3,'0') + ' TND' : '—';
+const state = {order:null, busy:false, version:null, connected:false, note:null};
+document.querySelectorAll('[data-ar]').forEach(node => node.dataset.fr = node.textContent);
+function language(){
+  document.documentElement.lang = ar ? 'ar' : 'fr';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.title = t('Sila · Devis','صلة · عرض السعر');
+  document.querySelectorAll('[data-ar]').forEach(node => node.textContent = ar ? node.dataset.ar : node.dataset.fr);
+  render();
+}
+function row(parent, label, value, heading=false){
+  const node=document.createElement(heading?'h3':'div');
+  node.className='row';
+  const amount=document.createElement('bdi');
+  amount.dir='ltr';
+  amount.textContent=value;
+  node.append(label,amount);
+  parent.append(node);
+}
+function controls(){
+  const order=state.order;
+  const waiting=order?.status==='waiting';
+  const quoted=order?.status==='quoted';
+  const split=quoted && order.lines.length>1;
+  el('agreement').hidden=!split;
+  el('confirm').hidden=!quoted;
+  el('confirm').disabled=state.busy || !quoted || (split && !el('split').checked);
+  el('cancel').hidden=!waiting && !(quoted && order.held>0);
+  for(const id of ['qty','lot','limit','quote']) el(id).disabled=state.busy || waiting || order?.status==='executed' || (quoted && order.held>0);
+  for(const id of ['tick','reset','cancel','split']) el(id).disabled=state.busy;
+}
+function render(){
+  const order=state.order;
+  el('live').textContent=state.connected?t('● En direct','● مباشر'):t('Reconnexion…','إعادة الاتصال…');
+  const messages={
+    idle:t('Choisissez une quantité et demandez un devis pour comparer les frais.','اختر الكمية واطلب عرضًا لمقارنة التكاليف.'),
+    quoted:t('Vérifiez les lignes avant de confirmer.','راجع التفاصيل قبل التأكيد.'),
+    waiting:t('Ordre en attente du prix limite.','الأمر في انتظار السعر المطلوب.'),
+    executed:t('Simulation exécutée. Réinitialisez avant la prochaine simulation.','تم التنفيذ. أعد الضبط قبل المحاكاة التالية.'),
+    cancelled:t('Ordre annulé.','تم إلغاء الأمر.'),
+    expired:t('Devis expiré. Demandez un nouveau devis.','انتهت صلاحية العرض. اطلب عرضًا جديدًا.'),
+    changed:t('Le devis a changé. Demandez un nouveau devis puis confirmez-le.','تغيّر العرض. اطلب عرضًا جديدًا وأكّده مجددًا.'),
+    error:t('Demande refusée ou indisponible. Vérifiez les données avant de réessayer.','تعذّر تنفيذ الطلب. تحقّق من البيانات قبل المحاولة مجددًا.'),
+    busy:t('Traitement en cours…','جارٍ التنفيذ…')
+  };
+  el('status').textContent=messages[state.busy?'busy':state.note || order?.status || 'idle'];
+  el('summary').hidden=!order || ['changed','expired'].includes(order.status);
+  controls();
+  if(el('summary').hidden) return;
+  el('lines').replaceChildren();
+  for(const line of order.lines){
+    const item=document.createElement('article');
+    row(item,t('Lot ','الدفعة ')+line.lot,line.qty+' kg',true);
+    row(item,t('Prix net / kg','السعر الصافي للكيلوغرام'),money(line.unit));
+    row(item,t('Marchandise','البضاعة'),money(line.unit*line.qty));
+    row(item,t('Transport aller','نقل الذهاب'),money(line.outbound));
+    row(item,t('Retour éventuel','الإرجاع المحتمل'),money(line.inbound));
+    row(item,t('Sous-total livré','المجموع مع النقل'),money(line.total));
+    el('lines').append(item);
+  }
+  for(const key of ['total','held','available']) el(key).textContent=money(order[key]);
+  el('expiry').textContent=order.expires && ['quoted','waiting'].includes(order.status)
+    ? t('Échéance · ','الأجل · ')+new Date(order.expires).toLocaleString(ar?'ar-TN':'fr-TN',{timeZone:'Africa/Tunis'})+t(' (Tunis)',' (تونس)'):'';
+}
+function replaceOrder(order,note=null){
+  state.order=order;
+  state.note=note;
+  el('split').checked=false;
+  render();
+}
+async function post(path,payload){
+  const response=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+async function send(path,payload){
+  if(state.busy) return;
+  state.busy=true;
+  const version=state.version;
+  render();
+  try{
+    const data=await post(path,payload);
+    if(path==='reset'){
+      el('request').reset();
+      replaceOrder(null);
+    }else if(path==='tick'){
+      if(data.status) replaceOrder(data);
+    }else if(data.status==='quoted' && state.version>(data.cursor ?? version ?? state.version) && data.lines.some(line=>line.lot==='B')){
+      replaceOrder(null,'changed');
+    }else replaceOrder(data);
+  }catch(error){
+    if(path==='confirm' && error.message==='409') replaceOrder(null,'changed');
+    else state.note='error';
+  }finally{
+    state.busy=false;
+    render();
+    if(path!=='reset' && path!=='tick') el('result').focus();
+  }
+}
+el('request').oninput=()=>replaceOrder(null);
+el('request').onsubmit=event=>{
+  event.preventDefault();
+  const amount=el('limit').value;
+  const [whole,fraction='']=amount.split(/[.,]/);
+  send('quote',{qty:Number(el('qty').value),limit:amount?Number(whole)*1000+Number(fraction.padEnd(3,'0')):null,lot:el('lot').value});
+};
+el('split').onchange=controls;
+el('confirm').onclick=()=>send('confirm',{id:state.order.id,split:el('split').checked});
+el('cancel').onclick=()=>send('cancel',{id:state.order.id});
+el('tick').onclick=()=>send('tick',{});
+el('reset').onclick=()=>send('reset',{});
+el('lang').onclick=()=>{
+  ar=!ar;
+  history.replaceState(null,'','?lang='+(ar?'ar':'fr'));
+  language();
+};
+language();
+// Native EventSource reconnects with Last-Event-ID. Never copy a previous consent.
+const feed=new EventSource('/events');
+feed.onmessage=event=>{
+  const data=JSON.parse(event.data);
+  const old=state.version;
+  state.version=data.version;
+  state.connected=true;
+  el('price').textContent=money(data.price);
+  if(state.order?.status==='quoted' && data.version>(state.order.cursor ?? old ?? data.version) && state.order.lines.some(line=>line.lot==='B')) replaceOrder(null,'changed');
+  else render();
+};
+let offline;
+feed.onopen=()=>{clearTimeout(offline);state.connected=true;render()};
+feed.onerror=()=>{clearTimeout(offline);offline=setTimeout(()=>{state.connected=false;render()},3600)};
+async function restore(){
+  state.busy=true;
+  replaceOrder(null);
+  try{
+    const response=await fetch('/state',{cache:'no-store'});
+    if(!response.ok) throw new Error();
+    const data=await response.json();
+    if(data.status){
+      el('qty').value=data.lines.reduce((sum,line)=>sum+line.qty,0);
+      el('lot').value=data.lines.length===1 ? data.lines[0].lot : 'auto';
+      el('limit').value=data.limit==null ? '' : money(data.limit).split(' ')[0];
+      replaceOrder(data);
+    }
+  }catch{state.note='error'}
+  finally{state.busy=false;render()}
+}
+window.addEventListener('pageshow',event=>{if(event.persisted) restore()});
+restore();
+</script>
+</html>
