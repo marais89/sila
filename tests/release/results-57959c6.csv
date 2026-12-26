@@ -1,0 +1,36 @@
+Cas;R?vision applicative;Niveau;R?sultat;Ex?cutions li?es;Test
+ACC-01;57959c6;API et domaine simul?s;OK;1;tests/pilot/test_catalogue.py::test_ACC_01_public
+ACC-02;57959c6;API et domaine simul?s;OK;4;tests/pilot/test_catalogue.py::test_ACC_02_forbidden
+ACC-03;57959c6;API et domaine simul?s;OK;2;src/identity/test_identity.py::test_acc03
+ACC-04;57959c6;API et domaine simul?s;OK;1;src/identity/test_identity.py::test_acc04
+CAT-01;57959c6;API et domaine simul?s;OK;4;tests/pilot/test_catalogue.py::test_CAT_01_documents
+CAT-02;57959c6;Domaine simul?;OK;3;src/publication/test_media.py::test_cat02
+CAT-03;57959c6;PostgreSQL simul?;OK;1;src/recall/test_recall.py::test_cat03_ret05
+PRX-01;57959c6;API et domaine simul?s;OK;7;tests/pilot/test_catalogue.py::test_PRX_01_http
+PRX-02;57959c6;Domaine simul?;OK;1;src/index/test_index.py::test_prx02
+PRX-03;57959c6;Domaine simul?;OK;1;src/index/test_index.py::test_prx03
+ORD-01;57959c6;Domaine simul?;OK;1;src/orders/test_orders.py::test_ord01
+ORD-02;57959c6;Domaine simul?;OK;1;src/orders/test_orders.py::test_ord02
+ORD-03;57959c6;Domaine simul?;OK;1;src/allocation/test_split.py::test_ord03_to_05
+ORD-04;57959c6;Domaine simul?;OK;1;src/allocation/test_split.py::test_ord03_to_05
+ORD-05;57959c6;Domaine simul?;OK;1;src/allocation/test_split.py::test_ord03_to_05
+ORD-06;57959c6;PostgreSQL simul?;OK;1;src/execution/test_execution.py::test_ord06
+ORD-07;57959c6;PostgreSQL simul?;OK;1;src/execution/test_execution.py::test_ord07
+TRP-01;57959c6;Domaine simul?;OK;6;db/transport/test_transport.py::test_trp01_bad_grid
+TRP-02;57959c6;Domaine simul?;OK;1;db/transport/test_transport.py::test_trp02
+PAY-01;57959c6;PostgreSQL simul?;OK;1;src/reserve/test_reserve.py::test_pay01_one_millime_short_with_full_guarantee
+PAY-02;57959c6;PostgreSQL simul?;OK;1;src/settlement/test_settlement.py::test_pay02_private_receipt_without_release
+PAY-03;57959c6;PostgreSQL simul?;OK;1;src/settlement/test_settlement.py::test_pay03_late_and_concurrent_confirmation
+PAY-04;57959c6;PostgreSQL simul?;OK;1;src/funding/test_funding.py::test_pay04
+PAY-05;57959c6;PostgreSQL simul?;OK;1;src/reserve/test_reserve.py::test_pay01_and_05
+RET-01;57959c6;PostgreSQL simul?;OK;1;src/delivery/test_route.py::test_ret01
+RET-02;57959c6;PostgreSQL simul?;OK;1;src/disputes/test_cases.py::test_ret02_to_04
+RET-03;57959c6;PostgreSQL simul?;OK;1;src/disputes/test_cases.py::test_ret02_to_04
+RET-04;57959c6;PostgreSQL simul?;OK;1;src/disputes/test_cases.py::test_ret02_to_04
+RET-05;57959c6;PostgreSQL simul?;OK;1;src/recall/test_recall.py::test_cat03_ret05
+DOC-01;57959c6;PostgreSQL simul?;OK;1;src/documents/test_documents.py::test_doc01
+FIN-01;57959c6;PostgreSQL simul?;OK;2;src/closing/test_day.py::test_fin01_fin02
+FIN-02;57959c6;PostgreSQL simul?;OK;2;src/closing/test_day.py::test_fin01_fin02
+SEC-01;57959c6;API et domaine simul?s;OK;1;src/identity/test_identity.py::test_sec01
+OPS-01;57959c6;PostgreSQL simul?;OK;1;infra/recovery/test_recovery.py::test_ops01
+UX-01;57959c6;Navigateur local;OK;1;web/accounts/test_browser.py::test_role_switch_and_responsive
