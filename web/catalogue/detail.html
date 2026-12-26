@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ data.name if data else t('Fiche du lot','تفاصيل الدفعة') }}{% endblock %}
+{% block content %}
+<a id="back" class="back" href="/?{{ params(lang) }}">{{ arrow() }}{{ t('Retour au marché','العودة إلى السوق') }}</a>
+<section id="results" aria-busy="false">
+{% if not data %}
+  {% if error != 'catalogue_unavailable' %}<div class="empty"><h1 id="heading" tabindex="-1">{{ t('Lot indisponible','الدفعة غير متاحة') }}</h1></div>{% endif %}
+{% else %}
+  <article class="detail">
+    <div class="visual tone{{ data.id % 4 }}">{{ art(data) }}<span class="tag">{{ quality(data) }}</span></div>
+    <div class="body">
+      <p class="eyebrow">{{ origin(data) }} · {{ t('Lot','دفعة') }} <bdi>№ {{ data.id }}</bdi></p>
+      <h1 id="heading" tabindex="-1">{{ data.name }}</h1>
+      <p>{{ data.packaging }} · <bdi dir="ltr">{{ data.available }} {{ data.unit }}</bdi> {{ t('disponibles','متاحة') }}</p>
+      <form method="get" id="estimate" action="/lots/{{ data.id }}" novalidate>
+        <input type="hidden" name="lang" value="{{ lang }}">
+        {% for key in ('q','family','quality','unit','page','size') %}{% if filters.get(key) %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endif %}{% endfor %}
+        <label for="quantity">{{ t('Quantité','الكمية') }} ({{ data.unit }})</label>
+        <div class="entry"><input type="number" dir="ltr" inputmode="numeric" name="quantity" id="quantity" value="{{ filters.get('quantity',data.quantity) }}" min="{{ data.step }}" step="{{ data.step }}" max="{{ data.available }}" aria-describedby="hint quantity-error" aria-invalid="{{ 'true' if error else 'false' }}"><button class="primary" id="calculate" type="submit">{{ t('Calculer','احسب') }} {{ arrow() }}</button></div>
+        <p id="hint">{{ t('Par pas de','بمضاعفات') }} <bdi dir="ltr">{{ data.step }} {{ data.unit }}</bdi></p>
+        <p id="quantity-error" role="alert" {% if not error %}hidden{% endif %}>{{ t('Saisissez un multiple de','أدخل مضاعفًا للعدد') }} <bdi dir="ltr">{{ data.step }} {{ data.unit }}</bdi> {{ t('entre','بين') }} {{ data.step }} {{ t('et','و') }} <bdi dir="ltr">{{ data.available }} {{ data.unit }}</bdi></p>
+      </form>
+      <p id="stale" role="status" hidden>{{ t('Quantité modifiée. Recalculez le prix.','تم تغيير الكمية. أعد حساب السعر.') }}</p>
+      {% if not error %}
+      <div id="quote">
+        <p>{{ t('Prix indicatif hors transport','سعر استرشادي دون تكاليف النقل') }}</p>
+        <strong id="subtotal"><bdi dir="ltr">{{ money(data.subtotal_millimes) }} TND</bdi></strong>
+        <p dir="ltr">{{ data.quantity }} {{ data.unit }} × {{ money(data.unit_price_millimes) }} TND/{{ data.unit }}</p>
+      </div>
+      {% endif %}
+      <time datetime="{{ data.as_of }}"><bdi dir="ltr">{{ data.as_of|tunis_time }}</bdi> · {{ t('Tunis','تونس') }}</time>
+      {{ index(data) }}
+      <aside><strong>{{ t('Connectez-vous pour acheter','سجّل الدخول للشراء') }}</strong><p>{{ t('Les achats sont désactivés dans cette démonstration.','الشراء غير متاح في هذه النسخة التجريبية.') }}</p></aside>
+    </div>
+  </article>
+{% endif %}
+</section>
+{% endblock %}

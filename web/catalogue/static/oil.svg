@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340"><defs>
+<radialGradient id="t" cx=".28" cy=".2" r=".78"><stop stop-color="#ffac59"/><stop offset=".35" stop-color="#fa5734"/><stop offset=".7" stop-color="#da2c1f"/><stop offset=".93" stop-color="#ae201a"/><stop offset="1" stop-color="#bb3c20"/></radialGradient>
+<linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#799840"/><stop offset=".75" stop-color="#356639"/><stop offset="1" stop-color="#183f35"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#34482a"/><stop offset=".08" stop-color="#82912e"/><stop offset=".16" stop-color="#ebc744"/><stop offset=".3" stop-color="#b78c12"/><stop offset=".75" stop-color="#eeb520"/><stop offset=".89" stop-color="#7c7118"/><stop offset="1" stop-color="#474616"/></linearGradient>
+<radialGradient id="olive" cx=".3" cy=".2" r=".8"><stop stop-color="#d8df78"/><stop offset=".62" stop-color="#8f9b37"/><stop offset="1" stop-color="#455424"/></radialGradient>
+<filter id="soft" width="160%" height="200%" x="-30%" y="-50%"><feGaussianBlur stdDeviation="9"/></filter>
+<g id="fruit">
+<path fill="url(#t)" d="M-98 -12C-96 -66 -53 -89 -15 -73C18 -88 70 -74 83 -49C114 -10 87 49 59 64Q31 87 -5 77Q-42 84 -73 58Q-105 36 -98 -12"/>
+<path d="M-84 -32Q-55 -78 -32 -59Q-40 -46 -63 -37Q-83 -18 -84 -32" fill="#ffefbc" opacity=".39"/>
+<path d="M-92 10Q-82 56 -42 62M-64 4Q-70 46 -31 71M62 -35Q91 -7 66 40" fill="none" stroke="#fd8750" stroke-width="2.5" opacity=".44"/>
+<ellipse cx="1" cy="-55" rx="26" ry="15" fill="#7a3210" opacity=".54" filter="url(#soft)"/>
+<path fill="url(#leaf)" d="M-1 -63Q-37 -88 -73 -63Q-38 -71 -19 -55Q-37 -46 -57 -19Q-20 -32 -6 -45Q1 -20 36 -17Q24 -22 15 -47Q39 -43 73 -46Q48 -57 16 -62Q45 -93 51 -95Q10 -83 -1 -63"/>
+<path fill="none" stroke="#214c32" stroke-width="9" stroke-linecap="round" d="M0 -55 Q-15 -75 3 -94"/>
+<path fill="none" stroke="#92ae47" stroke-width="4" stroke-linecap="round" d="M-2 -55 Q-17 -75 1 -94"/>
+</g>
+<g id="branch">
+<path fill="none" stroke="#43542c" stroke-width="4" d="M0 0Q35 -55 10 -157"/>
+<g transform="translate(6 -20) scale(1 1)"><path fill="#91a469" d="M0 0Q7 -42 73 -57Q44 -9 0 0"/><path d="M0 0L63 -49" stroke="#aab684" fill="none"/></g><g transform="translate(19 -43) scale(-1 1)"><path fill="#466b43" d="M0 0Q7 -42 73 -57Q44 -9 0 0"/><path d="M0 0L63 -49" stroke="#aab684" fill="none"/></g><g transform="translate(19 -66) scale(1 1)"><path fill="#466b43" d="M0 0Q7 -42 73 -57Q44 -9 0 0"/><path d="M0 0L63 -49" stroke="#aab684" fill="none"/></g><g transform="translate(19 -89) scale(-1 1)"><path fill="#91a469" d="M0 0Q7 -42 73 -57Q44 -9 0 0"/><path d="M0 0L63 -49" stroke="#aab684" fill="none"/></g><g transform="translate(17 -112) scale(1 1)"><path fill="#466b43" d="M0 0Q7 -42 73 -57Q44 -9 0 0"/><path d="M0 0L63 -49" stroke="#aab684" fill="none"/></g><g transform="translate(17 -135) scale(-1 1)"><path fill="#466b43" d="M0 0Q7 -42 73 -57Q44 -9 0 0"/><path d="M0 0L63 -49" stroke="#aab684" fill="none"/></g>
+<ellipse fill="url(#olive)" cx="31" cy="-78" rx="15" ry="21" transform="rotate(-20 31 -78)"/><ellipse fill="url(#olive)" cx="-6" cy="-43" rx="15" ry="21" transform="rotate(22 -6 -43)"/></g></defs>
+<ellipse cx="304" cy="279" rx="179" ry="14" filter="url(#soft)" fill="#563412" opacity=".19"/><use href="#branch" transform="translate(235 268) rotate(-35) scale(1.35)"/><use href="#branch" transform="translate(354 251) rotate(46) scale(1.5)"/>
+<path d="M276 42h56v47q0 11 15 22l37 33v116q0 25-26 25H250q-26 0-26-25V144l37-33q15-11 15-22z" fill="url(#glass)" stroke="#566027" stroke-width="3"/>
+<path d="M281 78v17q0 12-15 24l-28 29v107" fill="none" stroke="#fff9cd" stroke-width="6" opacity=".75"/>
+<rect x="271" y="33" width="66" height="39" rx="7" fill="#204838"/><path d="M274 62H334" stroke="#115044" stroke-width="6"/>
+<rect x="240" y="148" height="98" width="128" rx="6" fill="#faf6e4"/><use href="#branch" transform="translate(286 233) rotate(26) scale(.46)"/>
+<use href="#branch" transform="translate(396 292) rotate(70) scale(.72)"/><ellipse fill="url(#olive)" cx="203" cy="277" rx="17" ry="25" transform="rotate(61 203 277)"/><ellipse fill="url(#olive)" cx="170" cy="264" rx="16" ry="24" transform="rotate(-40 170 264)"/></svg>

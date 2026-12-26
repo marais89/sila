@@ -31,14 +31,20 @@ def example(section):
     return json.loads(source.split("```json", 1)[1].split("```", 1)[0])
 
 
+@pytest.fixture(scope="module")
+def seeded_rows():
+    from src.catalogue.store import snapshot
+
+    return snapshot(NOW)
+
+
 @pytest.fixture
-def pilot():
-    # Only the actual test adapter may provide behavior. Never mock a response.
-    if not Path(__file__).with_name("sila_pilot_adapter.py").exists():
-        pytest.skip("Interface pilote absente · aucune assertion métier exécutée")
+def pilot(seeded_rows):
+    from copy import deepcopy
+
     from sila_pilot_adapter import open_pilot
 
-    with open_pilot(now=NOW) as service:
+    with open_pilot(now=NOW, rows=deepcopy(seeded_rows)) as service:
         before = service.snapshot()
         yield service
         assert service.snapshot() == before, (
@@ -168,3 +174,36 @@ def test_reference_consistency():
         public["subtotal_millimes"],
     ) in PRICES
     assert all(kg * unit == total for kg, unit, total in PRICES)
+
+
+def test_ACC_02_eligible_but_disabled(pilot):
+    body = example("contrats")
+    assert pilot.can_publish("eligible", body)
+    client = pilot.client("eligible")
+    denied = client.post("/v1/lots",json=body)
+    assert denied.status_code == 403
+    assert denied.json()=={"code":"publication_disabled"}
+    assert client.post("/v1/lots", json={**body,"actor_id":1}).status_code==422
+
+
+def test_ACC_01_pagination_and_locale(pilot):
+    client = pilot.client("visitor")
+    page = client.get("/v1/marche?size=1&page=2&quality=I",headers={"Accept-Language":"ar"})
+    assert page.headers["content-language"]=="ar"
+    assert page.json()["total"]==2
+    assert page.json()["items"][0]["name"]=="طماطم مستديرة"
+    assert page.json()["items"][0]["id"]==102
+    for query in ("size=51","page=0","page=x"):
+        assert client.get("/v1/marche?"+query).status_code==422
+
+
+def test_market_unavailable(monkeypatch):
+    from sqlalchemy.exc import OperationalError
+    from src.catalogue import create_app
+    from sila_pilot_adapter import Client
+    def offline(now):
+        raise OperationalError("read",{},RuntimeError("test"))
+    monkeypatch.setattr("src.catalogue.snapshot",offline)
+    response=Client(create_app()).get("/v1/marche")
+    assert response.status_code==503
+    assert response.json()=={"code":"catalogue_unavailable"}

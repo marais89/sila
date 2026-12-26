@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">{{ t('Sila / Tunisie','صلة / تونس') }}</p>
+  <h1>{{ t('Marché agricole','السوق الفلاحية') }}</h1>
+  <p>{{ t('Comparez les lots par origine, qualité et prix.','قارن الدفعات حسب المنشأ والجودة والسعر.') }}</p>
+</section>
+<form id="search" class="tools" method="get" action="/">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  {% if filters.get('size') %}<input type="hidden" name="size" value="{{ filters.size }}">{% endif %}
+  <label class="query"><span>{{ t('Rechercher un produit','البحث عن منتج') }}</span>
+    <input id="q" name="q" type="search" dir="auto" placeholder="{{ t('Tomate, huile…','طماطم، زيت…') }}" value="{{ filters.get('q','') }}">
+  </label>
+  {% for key,title,options in [
+    ('family',t('Famille','الفئة'),[('',t('Toutes','الكل')),('vegetables',t('Légumes','خضروات')),('oils',t('Huiles','زيوت'))]),
+    ('quality',t('Qualité','الجودة'),[('',t('Toutes','الكل')),('I',t('Classe I','صنف I')),('II',t('Classe II','صنف II')),('virgin',t('Vierge','بكر'))]),
+    ('unit',t('Unité','الوحدة'),[('',t('Toutes','الكل')),('kg','kg'),('L','L')])] %}
+    <label class="{{ key }}"><span>{{ title }}</span><select name="{{ key }}" id="{{ key }}">
+      {% for value,label in options %}<option value="{{ value }}" {% if filters.get(key)==value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+  {% endfor %}
+  <button id="submit" class="primary" type="submit"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{{ t('Rechercher','بحث') }}</button>
+</form>
+<section id="results" aria-busy="false" aria-labelledby="heading">
+  <div class="row heading">
+    <h2 tabindex="-1" id="heading">{{ t('Lots disponibles','الدفعات المتاحة') }} {% if data %}<span class="count">{{ data.total }}</span>{% endif %}</h2>
+    <a id="clear" href="/?lang={{ lang }}">{{ t('Effacer les filtres','مسح عوامل التصفية') }}</a>
+  </div>
+  {% if error=='invalid_parameter' %}<p role="alert">{{ t('Vérifiez vos filtres de recherche.','تحقّق من عوامل التصفية.') }}</p>
+  {% elif data %}
+    {% if not data['items'] %}<div class="empty"><h3>{{ t('Aucun lot trouvé','لم يتم العثور على أي دفعة') }}</h3><p>{{ t('Essayez un autre produit ou effacez les filtres.','جرّب منتجًا آخر أو امسح عوامل التصفية.') }}</p></div>
+    {% else %}
+    <p class="context">{{ t('Prix indicatifs hors transport','أسعار استرشادية دون تكاليف النقل') }}</p>
+    <div class="grid">
+      {% for lot in data['items'] %}
+      <a href="/lots/{{ lot.id }}?{{ params(lang) }}" class="card" data-lot="{{ lot.id }}" aria-label="{{ lot.name }}, {{ origin(lot) }}, {{ lot.quality }}, {{ t('lot','دفعة') }} {{ lot.id }}">
+        <div class="visual tone{{ lot.id % 4 }}">{{ art(lot) }}<span class="tag">{{ quality(lot) }}</span></div>
+        <div class="info">
+          <div class="row identity"><span>{{ origin(lot) }}</span><span>{{ t('Lot','دفعة') }} <bdi>№ {{ lot.id }}</bdi></span></div>
+          <h3>{{ lot.name }}</h3>
+          <p>{{ lot.packaging }} · <bdi dir="ltr">{{ lot.available }} {{ lot.unit }}</bdi> {{ t('disponibles','متاحة') }}</p>
+          <div class="row price"><div><bdi dir="ltr"><strong>{{ money(lot.unit_price_millimes) }}</strong> TND/{{ lot.unit }}</bdi><p>{{ t('Pour','لكمية') }} <bdi dir="ltr">{{ lot.quantity }} {{ lot.unit }}</bdi></p></div><span class="circle">{{ arrow() }}</span></div>
+          <time datetime="{{ lot.as_of }}"><bdi dir="ltr">{{ lot.as_of|tunis_time }}</bdi> · {{ t('Tunis','تونس') }}</time>
+          {% if lot.freshness=='stale' %}{{ index(lot) }}{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="row pages">
+      {% if data.page>1 %}<a href="/?{{ params(lang, false, data.page-1) }}">{{ t('Précédent','السابق') }}</a>{% endif %}
+      {% if data.page * data.size < data.total %}<a href="/?{{ params(lang, false, data.page+1) }}">{{ t('Suivant','التالي') }}</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

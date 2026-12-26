@@ -1,0 +1,47 @@
+{% set ar = lang == 'ar' %}
+{% macro t(fr,arabic) -%}{{ arabic if ar else fr }}{%- endmacro %}
+{% macro money(n) -%}{{ n // 1000 }},{{ '%03d'|format(n % 1000) }}{%- endmacro %}
+{% macro params(locale, include_quantity=false, page=none) -%}
+lang={{ locale }}{% for key in ('q','family','quality','unit','size') %}{% if filters.get(key) %}&amp;{{ key }}={{ filters[key]|urlencode }}{% endif %}{% endfor %}{% if page or filters.get('page') %}&amp;page={{ page or filters.page }}{% endif %}{% if include_quantity and filters.get('quantity') %}&amp;quantity={{ filters.quantity|urlencode }}{% endif %}
+{%- endmacro %}
+{% macro quality(lot) -%}
+{% if lot.quality=='virgin' %}{{ t('Huile vierge','زيت بكر') }}{% else %}{{ t('Classe','صنف') }} <bdi>{{ lot.quality }}</bdi>{% endif %}
+{%- endmacro %}
+{% macro origin(lot) -%}
+{{ {'Korba':'قربة','Mornag':'مرناق'}.get(lot.origin,lot.origin) if ar else lot.origin }}
+{%- endmacro %}
+{% macro art(lot) -%}
+<img class="produce" src="/static/{{ 'oil' if lot.family=='oils' else ('tomato' if lot.id==101 else 'vine') }}.svg" width="600" height="340" alt="">
+{%- endmacro %}
+{% macro index(lot) -%}
+<span class="freshness" data-state="{{ lot.freshness }}">
+{% if lot.market_index and lot.freshness in ('stale','fresh') %}
+{{ t('Indice ancien','مؤشر غير محدّث') if lot.freshness=='stale' else t('Indice','المؤشر') }} · <bdi dir="ltr">{{ money(lot.market_index.unit_price_millimes) }} TND/{{ lot.unit }} · {{ lot.market_index.calculated_at|tunis_time }}</bdi>
+{% else %}{{ t('Données insuffisantes pour calculer l’indice','البيانات غير كافية لاحتساب المؤشر') }}{% endif %}
+</span>
+{%- endmacro %}
+{% macro arrow() %}<svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>{% endmacro %}
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if ar else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('Marché de démonstration','سوق تجريبية') }}{% endblock %} · Sila</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">{{ t('Aller au contenu','انتقل إلى المحتوى') }}</a>
+<header><div class="wrap row">
+  <a class="brand" href="/?lang={{ lang }}" aria-label="{{ t('Sila · Marché','صلة · السوق') }}"><img src="/static/mark.svg" width="38" height="38" alt=""><span lang="fr">sila</span></a>
+  <span class="demo">{{ t('Démonstration','نسخة تجريبية') }}</span>
+  <nav aria-label="{{ t('Langue','اللغة') }}"><span aria-current="true">{{ lang|upper }}</span><a id="language" lang="{{ 'fr' if ar else 'ar' }}" href="?{{ params('fr' if ar else 'ar',true) }}">{{ 'FR' if ar else 'عربي' }}</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="offline" role="alert" {% if error != 'catalogue_unavailable' %}hidden{% endif %}><strong>{{ t('Marché indisponible','السوق غير متاحة') }}</strong> <a id="retry" href="?{{ params(lang,true) }}">{{ t('Réessayer','إعادة المحاولة') }}</a></div>
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap row"><span>{{ t('Sila · Tunisie','صلة · تونس') }}</span><span>{{ t('Données fictives · Achats désactivés','بيانات تجريبية · الشراء غير متاح') }}</span></footer>
+</body></html>
