@@ -8,6 +8,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 NOW = datetime(2026, 12, 25, 9, tzinfo=UTC)
+OFFER_A = {
+    "base_millimes": 2500,
+    "floor_millimes": 2350,
+    "available": 200,
+    "step": 10,
+    "tiers": ((50, 400), (100, 800)),
+}
 PRICES = [
     (40, 2500, 100000),
     (50, 2400, 120000),
@@ -120,8 +127,18 @@ def test_CAT_01_revocation(pilot):
 
 
 @pytest.mark.parametrize(("kg", "unit", "total"), PRICES)
-def test_PRX_01_domain(pilot, kg, unit, total):
-    assert pilot.quote(101, kg) == (unit, total)
+def test_PRX_01_domain(kg, unit, total):
+    from src.pricing import quote
+
+    assert quote(kg, **OFFER_A) == (unit, total)
+
+
+@pytest.mark.parametrize("kg", [0, 13, 210])
+def test_PRX_01_domain_invalid(kg):
+    from src.pricing import InvalidQuantity, quote
+
+    with pytest.raises(InvalidQuantity):
+        quote(kg, **OFFER_A)
 
 
 @pytest.mark.parametrize(("kg", "unit", "total"), PRICES)
