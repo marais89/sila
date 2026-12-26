@@ -106,6 +106,11 @@
     byId('quantity').setAttribute('aria-invalid','false');
     byId('stale').hidden = false;
   });
+  // An edit can precede this deferred script on a slow connection.
+  const quantity = byId('quantity');
+  if (quantity && quantity.value !== quantity.defaultValue) {
+    quantity.dispatchEvent(new Event('input', {bubbles: true}));
+  }
   window.addEventListener('pageshow', event => {
     if (event.persisted) location.reload();
     else restore();
