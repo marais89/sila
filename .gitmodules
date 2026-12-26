@@ -1,0 +1,4 @@
+[submodule "sila-app"]
+	path = sila-app
+	url = https://github.com/marais89/sila.git
+	branch = sila-app
