@@ -45,7 +45,7 @@ class _Database:
 def sandbox():
     local.environment()
     engine = sa.create_engine(
-        os.environ["TEST_DATABASE_URL"], poolclass=sa.pool.NullPool
+        os.environ["TEST_DATABASE_URL"], pool_size=2, pool_use_lifo=True
     )
     db = _Database(engine)
     try:
