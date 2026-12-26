@@ -1,0 +1,269 @@
+﻿Table;Champ;Type PostgreSQL;Obligatoire;Génération ou défaut;Clé primaire;Cible des références
+acteur;id;bigint;Oui;Identité;Oui;
+acteur;profil;text;Oui;;;
+acteur;verification;text;Oui;'EN_ATTENTE'::text;;
+acteur;raison_sociale;text;Non;;;
+acteur;groupe_controle;uuid;Non;;;
+adresse;id;bigint;Oui;Identité;Oui;
+adresse;acteur_id;bigint;Oui;;;acteur.id
+adresse;zone;text;Oui;;;
+adresse;detail_chiffre;bytea;Oui;;;
+adresse;version_cle;text;Oui;;;
+audit;id;bigint;Oui;Identité;Oui;
+audit;compte_id;bigint;Non;;;compte.id
+audit;trace;uuid;Oui;;;
+audit;cible;text;Oui;;;
+audit;action;text;Oui;;;
+audit;motif;text;Non;;;
+audit;empreinte;bytea;Non;;;
+audit;instant;timestamp with time zone;Oui;now();;
+autorisation;id;bigint;Oui;Identité;Oui;
+autorisation;vendeur_id;bigint;Oui;;;acteur.id
+autorisation;produit_id;bigint;Oui;;;produit.id
+autorisation;circuit;text;Oui;;;
+autorisation;profil_achat;text;Oui;;;
+autorisation;preuve_ref;uuid;Oui;;;fichier_prive.id
+autorisation;valide_jusqua;timestamp with time zone;Oui;;;
+autorisation;valide_par;bigint;Oui;;;compte.id
+autorisation;suspendue;boolean;Oui;true;;
+compte;id;bigint;Oui;Identité;Oui;
+compte;identite_externe;uuid;Oui;;;
+compte;etat;text;Oui;'EN_ATTENTE'::text;;
+compte;cree;timestamp with time zone;Oui;now();;
+condition_retour;execution_id;bigint;Oui;;Oui;execution.id
+condition_retour;tarif_inverse;bigint;Oui;;;tarif.id
+condition_retour;retour;bigint;Oui;;;
+condition_retour;part_acheteur;bigint;Oui;;;
+condition_retour;part_vendeur;bigint;Oui;;;
+condition_retour;garantie_vendeur_ref;uuid;Oui;;;
+condition_retour;politique;text;Oui;;;
+devis;id;uuid;Oui;;Oui;
+devis;ordre_id;bigint;Oui;;;ordre.id
+devis;version;integer;Oui;;;
+devis;contenu;jsonb;Oui;;;
+devis;empreinte;bytea;Oui;;;
+devis;expire;timestamp with time zone;Oui;;;
+devis;accord_par;bigint;Non;;;compte.id
+devis;accord_le;timestamp with time zone;Non;;;
+devis;fractionnement;boolean;Oui;false;;
+evenement;id;uuid;Oui;;Oui;
+evenement;flux;text;Oui;;;
+evenement;sujet;text;Oui;;;
+evenement;version;bigint;Oui;;;
+evenement;contenu;jsonb;Oui;;;
+evenement;cree;timestamp with time zone;Oui;now();;
+evenement;publie;timestamp with time zone;Non;;;
+evenement;essais;integer;Oui;0;;
+execution;id;bigint;Oui;Identité;Oui;
+execution;ordre_id;bigint;Oui;;;ordre.id, devis.ordre_id
+execution;devis_id;uuid;Oui;;;devis.id
+execution;offre_id;bigint;Oui;;;offre.id
+execution;tarif_id;bigint;Oui;;;tarif.id
+execution;quantite;integer;Oui;;;
+execution;net;bigint;Oui;;;
+execution;port;bigint;Oui;;;
+execution;total;bigint;Non;((quantite * net) + port);;
+execution;instant;timestamp with time zone;Oui;clock_timestamp();;
+execution;conditions;jsonb;Oui;;;
+execution;statut;text;Oui;'CONFIRMEE'::text;;
+expedition;id;bigint;Oui;Identité;Oui;
+expedition;execution_id;bigint;Oui;;;execution.id
+expedition;trajet_chiffre;bytea;Oui;;;
+expedition;service;text;Oui;;;
+expedition;transporteur_ref;uuid;Non;;;
+expedition;bon_ref;uuid;Non;;;fichier_prive.id
+expedition;statut;text;Oui;;;
+expedition;recu_le;timestamp with time zone;Non;;;
+expedition;preuve_ref;uuid;Non;;;fichier_prive.id
+famille;id;bigint;Oui;Identité;Oui;
+famille;parent_id;bigint;Non;;;famille.id
+famille;libelle;text;Oui;;;
+fichier_prive;id;uuid;Oui;;Oui;
+fichier_prive;contenu_chiffre;bytea;Oui;;;
+fichier_prive;type_mime;text;Oui;;;
+fichier_prive;version_cle;text;Oui;;;
+fichier_prive;empreinte;bytea;Oui;;;
+fichier_prive;cree;timestamp with time zone;Oui;now();;
+fichier_prive;fin_conservation;timestamp with time zone;Non;;;
+fichier_prive;remplace;uuid;Non;;;fichier_prive.id
+grille;id;bigint;Oui;Identité;Oui;
+grille;auteur;bigint;Oui;;;compte.id
+grille;approbateur;bigint;Non;;;compte.id
+grille;debut;timestamp with time zone;Oui;;;
+grille;fin;timestamp with time zone;Non;;;
+grille;etat;text;Oui;'BROUILLON'::text;;
+habilitation;compte_id;bigint;Oui;;Oui;compte.id
+habilitation;acteur_id;bigint;Oui;;Oui;acteur.id
+habilitation;fonction;text;Oui;;Oui;
+habilitation;fin;timestamp with time zone;Non;;;
+indice;segment;text;Oui;;Oui;
+indice;calcule;timestamp with time zone;Oui;;Oui;
+indice;revision;integer;Oui;;Oui;
+indice;prix;bigint;Non;;;
+indice;volume;bigint;Oui;;;
+indice;vendeurs;integer;Oui;;;
+indice;methode;text;Oui;;;
+indice;qualite;text;Oui;;;
+indice;source_ref;uuid;Oui;;;
+lot;id;bigint;Oui;Identité;Oui;
+lot;vendeur_id;bigint;Oui;;;acteur.id, adresse.acteur_id
+lot;produit_id;bigint;Oui;;;produit.id
+lot;depart_id;bigint;Non;;;adresse.id
+lot;origine;text;Oui;;;
+lot;code;text;Oui;;;
+lot;caracteristiques;jsonb;Oui;'{}'::jsonb;;
+lot;recolte;date;Non;;;
+lot;fin;timestamp with time zone;Oui;;;
+lot;stock_initial;integer;Oui;;;
+lot;disponible;integer;Oui;;;
+lot;etat;text;Oui;'BROUILLON'::text;;
+lot;version;integer;Oui;1;;
+media;id;uuid;Oui;;Oui;
+media;lot_id;bigint;Oui;;;lot.id
+media;objet_ref;uuid;Oui;;;fichier_prive.id
+media;etat_scan;text;Oui;'QUARANTAINE'::text;;
+media;legende;text;Oui;;;
+message;id;bigint;Oui;Identité;Oui;
+message;execution_id;bigint;Oui;;;execution.id, piece.execution_id
+message;auteur_id;bigint;Non;;;compte.id
+message;corps_chiffre;bytea;Non;;;
+message;piece_id;uuid;Non;;;piece.id
+message;envoye;timestamp with time zone;Oui;now();;
+mouvement;id;bigint;Oui;Identité;Oui;
+mouvement;lot_id;bigint;Oui;;;lot.id
+mouvement;execution_id;bigint;Non;;;execution.id
+mouvement;variation;integer;Oui;;;
+mouvement;nature;text;Oui;;;
+mouvement;cle;uuid;Oui;;;
+mouvement;instant;timestamp with time zone;Oui;now();;
+offre;id;bigint;Oui;Identité;Oui;
+offre;lot_id;bigint;Oui;;;lot.id
+offre;version;integer;Oui;;;
+offre;base;bigint;Oui;;;
+offre;plancher;bigint;Oui;0;;
+offre;mode;text;Oui;;;
+offre;active;boolean;Oui;false;;
+offre;priorite;bigint;Oui;Identité;;
+offre;publie;timestamp with time zone;Oui;now();;
+ordre;id;bigint;Oui;Identité;Oui;
+ordre;acheteur_id;bigint;Oui;;;adresse.acteur_id, acteur.id
+ordre;produit_id;bigint;Oui;;;produit.id
+ordre;quantite;integer;Oui;;;
+ordre;type_ordre;text;Oui;;;
+ordre;limite;bigint;Non;;;
+ordre;expire;timestamp with time zone;Oui;;;
+ordre;criteres;jsonb;Oui;'{}'::jsonb;;
+ordre;livraison_id;bigint;Non;;;adresse.id
+ordre;cle;uuid;Oui;;;
+ordre;etat;text;Oui;'BROUILLON'::text;;
+ordre;cree;timestamp with time zone;Oui;now();;
+paiement;id;bigint;Oui;Identité;Oui;
+paiement;execution_id;bigint;Oui;;;execution.id
+paiement;moyen;text;Oui;;;
+paiement;montant;bigint;Oui;;;
+paiement;statut;text;Oui;;;
+paiement;reference_externe;text;Non;;;
+paiement;cle;uuid;Oui;;;
+palier;offre_id;bigint;Oui;;Oui;offre.id
+palier;seuil;integer;Oui;;Oui;
+palier;points_base;integer;Oui;;;
+piece;id;uuid;Oui;;Oui;
+piece;execution_id;bigint;Oui;;;execution.id
+piece;emetteur_id;bigint;Oui;;;acteur.id
+piece;type_piece;text;Oui;;;
+piece;numero;text;Oui;;;
+piece;origine;uuid;Non;;;piece.id
+piece;objet_ref;uuid;Oui;;;fichier_prive.id
+piece;empreinte;bytea;Oui;;;
+piece;emis_le;timestamp with time zone;Oui;;;
+portefeuille;id;bigint;Oui;Identité;Oui;
+portefeuille;acteur_id;bigint;Oui;;;acteur.id
+portefeuille;partenaire;text;Oui;;;
+portefeuille;reference_opaque;uuid;Oui;;;
+portefeuille;etat;text;Oui;;;
+portefeuille;devise;text;Oui;'TND'::text;;
+produit;id;bigint;Oui;Identité;Oui;
+produit;famille_id;bigint;Oui;;;famille.id
+produit;nom;text;Oui;;;
+produit;unite;text;Oui;;;
+produit;pas;integer;Oui;;;
+produit;attributs_requis;jsonb;Oui;'{}'::jsonb;;
+rappel;id;bigint;Oui;Identité;Oui;
+rappel;lot_id;bigint;Oui;;;lot.id
+rappel;declenche;timestamp with time zone;Oui;;;
+rappel;motif;text;Oui;;;
+rappel;statut;text;Oui;;;
+rappel;responsable;bigint;Oui;;;compte.id
+rapport;jour_tunis;date;Oui;;Oui;
+rapport;revision;integer;Oui;;Oui;
+rapport;arretele;timestamp with time zone;Oui;;;
+rapport;resume;jsonb;Oui;;;
+rapport;objet_ref;uuid;Oui;;;fichier_prive.id
+reclamation;id;bigint;Oui;Identité;Oui;
+reclamation;expedition_id;bigint;Oui;;;expedition.id
+reclamation;motif;text;Oui;;;
+reclamation;ouvert_par;bigint;Oui;;;compte.id
+reclamation;date_ouverture;timestamp with time zone;Oui;now();;
+reclamation;preuve_ref;uuid;Non;;;fichier_prive.id
+reclamation;decision;text;Non;;;
+reclamation;clos_le;timestamp with time zone;Non;;;
+repartition;execution_id;bigint;Oui;;Oui;execution.id
+repartition;reservation_id;uuid;Oui;;;reservation.id
+repartition;vendeur;bigint;Oui;;;
+repartition;transport;bigint;Oui;;;
+repartition;validation_id;bigint;Non;;;validation_achat.execution_id
+repartition;etat;text;Oui;;;
+reservation;id;uuid;Oui;;Oui;
+reservation;portefeuille_id;bigint;Oui;;;portefeuille.id
+reservation;ordre_id;bigint;Oui;;;devis.ordre_id, ordre.id
+reservation;devis_id;uuid;Oui;;;devis.id
+reservation;plafond;bigint;Oui;;;
+reservation;bloque;bigint;Oui;;;
+reservation;expire;timestamp with time zone;Oui;;;
+reservation;etat;text;Oui;;;
+reservation;reference_psp;text;Non;;;
+reservation;cle;uuid;Oui;;;
+retour;expedition_id;bigint;Oui;;Oui;expedition.id
+retour;motif;text;Oui;;;
+retour;preuve_depart;uuid;Oui;;;fichier_prive.id
+retour;debut;timestamp with time zone;Oui;;;
+retour;preuve_arrivee;uuid;Non;;;fichier_prive.id
+retour;fin;timestamp with time zone;Non;;;
+retour;statut;text;Oui;;;
+retour;decision_ref;uuid;Non;;;fichier_prive.id
+retour_psp;partenaire;text;Oui;;Oui;
+retour_psp;evenement_externe;text;Oui;;Oui;
+retour_psp;recu;timestamp with time zone;Oui;now();;
+retour_psp;empreinte;bytea;Oui;;;
+retour_psp;traite;timestamp with time zone;Non;;;
+score_vendeur;id;bigint;Oui;Identité;Oui;
+score_vendeur;vendeur_id;bigint;Oui;;;acteur.id
+score_vendeur;expedition_id;bigint;Oui;;;retour.expedition_id
+score_vendeur;variation;smallint;Oui;;;
+score_vendeur;motif;text;Oui;;;
+score_vendeur;regle_version;text;Oui;;;
+score_vendeur;preuve_ref;uuid;Oui;;;fichier_prive.id
+score_vendeur;cree;timestamp with time zone;Oui;now();;
+score_vendeur;correction_de;bigint;Non;;;score_vendeur.id
+tarif;id;bigint;Oui;Identité;Oui;
+tarif;grille_id;bigint;Oui;;;grille.id
+tarif;depart;text;Oui;;;
+tarif;arrivee;text;Oui;;;
+tarif;service;text;Oui;;;
+tarif;min_kg;integer;Oui;;;
+tarif;max_kg;integer;Oui;;;
+tarif;montant;bigint;Oui;;;
+transfert;id;uuid;Oui;;Oui;
+transfert;reservation_id;uuid;Non;;;reservation.id
+transfert;paiement_id;bigint;Non;;;paiement.id
+transfert;reference_partenaire;text;Oui;;;
+transfert;origine;text;Oui;;;
+transfert;destination;text;Oui;;;
+transfert;montant;bigint;Oui;;;
+transfert;instant;timestamp with time zone;Oui;;;
+transfert;contrepassation_de;uuid;Non;;;transfert.id
+validation_achat;execution_id;bigint;Oui;;Oui;execution.id
+validation_achat;auteur;bigint;Oui;;;compte.id
+validation_achat;preuve_ref;uuid;Oui;;;fichier_prive.id
+validation_achat;valide_le;timestamp with time zone;Oui;;;
+validation_achat;empreinte;bytea;Oui;;;

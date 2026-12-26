@@ -1,0 +1,37 @@
+﻿ID;Fichier;Objet de la revue;Décision;Commentaire;Version;Taille en octets;SHA-256
+F01;Dossier-Sila.pdf;Dossier complet pour décision, 37 pages;À valider;;0.1;3058094;e32947090de0fcd83981689a65e1c8190469d1ed3f44cc443bcfa9fe69d38561
+F02;04-maquettes/Maquettes-Sila.html;Démonstrateur autonome à ouvrir hors ligne;À valider;;0.1;647048;5276312730bd984147b8cbef1bf2f6a26fd27b85938578e2ea3db7fd682917bd
+F03;README.md;Mode de lecture et jeu de démonstration;À valider;;0.1;3357;eddf329dd0267d9d19039412611b6a4e511d102372e4161ca343cd2b5da5b4a7
+F04;01-cadrage/specifications.md;Version éditable des spécifications et sources;À valider;;0.1;60080;98c07b1310e87bc37c1580dded722008ef2291b918664d2131bf3e7387d26314
+F05;02-architecture/01-vue-globale.svg;Architecture générale et frontières de confiance;À valider;;0.1;4742;a86828b5a851ad25caddcf054ef0300f2adf65624092fbf2330e1e507e084a20
+F06;02-architecture/02-modules.svg;Composants de la solution Python;À valider;;0.1;4736;e7afb19d8011baea34938abaa6c96d0f4a0352d58e9bdd3ebfc49c38830f8a3b
+F07;02-architecture/03-ordre.svg;Exécution des ordres et fractionnement;À valider;;0.1;4631;ab6bd365d30b9bb2e5528ae3b486273b2e7df64f9294a6a76ac6d7158f9cdfbc
+F08;02-architecture/04-livraison.svg;Réception, accord et retour;À valider;;0.1;4400;c750fb7e5da657e0cf507ff251339c8fd38dcfae9820a73fe21e9193b59eb839
+F09;02-architecture/05-donnees-marche.svg;Relations entre produits, offres et ordres;À valider;;0.1;5946;5b19ea52358f081df9d1cf2f47f1919f3bf6b73f21c75ded066e8ad43fdd5c57
+F10;02-architecture/06-donnees-fonds.svg;Relations entre fonds, livraisons et justificatifs;À valider;;0.1;5643;18bbaa90b6da66e22b1878c241ccbba8d68269068766f7d8357c95e4f3aa8ec7
+F11;03-donnees/dictionnaire.csv;Dictionnaire technique de 268 champs;À valider;;0.1;10859;7813d8a99a0bb61ea71cbeabe7e768b28166a8bccbdfabe0b2815b983b8041a9
+F12;03-donnees/reserver-stock.sql;Fragment de mise à jour concurrente du stock;À valider;;0.1;380;e3a66f710c9fbe6014bea123883278aa3be878e29f1fcff523aa9b002375603b
+F13;03-donnees/schema.sql;Schéma PostgreSQL de revue, 37 tables;À valider;;0.1;14264;d1fffd2a4294e73345ad49837faa7d223a19a6d213b92b8f0cfb3066e1098eb7
+F14;04-maquettes/vues/admin390.jpg;Capture · Administration;À valider;;0.1;145181;e4b92e1a556aaf5f01eeacc51a4b1400ade795c25463a8525528a548bc2fcf8d
+F15;04-maquettes/vues/approve390.jpg;Capture · Autorisation du versement;À valider;;0.1;83502;d7c6c9eeeaac141b96f54246ddc9c0b9f1181977b8d8bf82bb3b970184413255
+F16;04-maquettes/vues/balance390.jpg;Capture · Solde;À valider;;0.1;103006;abeae11a84dfe9e54aec7d6ea8eac11a0b1214ebdbcb5565d332bf62aa3f1c4e
+F17;04-maquettes/vues/book390.jpg;Capture · Carnet de l’acheteur;À valider;;0.1;135092;589ecb8bf2af62b09032241d06e6916325eb0c71a012ee442b6dcedd2a62deb7
+F18;04-maquettes/vues/buy390.jpg;Capture · Choix d’une offre;À valider;;0.1;156968;cd8563ad47fe5ca233d116e37b295549641337cae06c9b5ca47e5de25e8fa5c5
+F19;04-maquettes/vues/completed390.jpg;Capture · Cas mixte après retour;À valider;;0.1;135876;58d6ca34d9b62ad0227b1a2dcaf63fe09cbf9fe64eb60ab2f53bdacae62c095b
+F20;04-maquettes/vues/login390.jpg;Capture · Choix du profil;À valider;;0.1;85302;60c32a2b744e63ca45390630acc3e2ae04afc58d8d305d977dc3ee6bd934f4eb
+F21;04-maquettes/vues/lot390.jpg;Capture · Fiche produit;À valider;;0.1;117156;d57f635fd95dfa3112f9f690f83134d3fdd0cb99bba06220b4778bc89ff12e8e
+F22;04-maquettes/vues/market1270.jpg;Capture · Marché public;À valider;;0.1;369411;c536372ffaeb3033aa830a01a426a9202d1abf4f01f00d261d96b1f874abe3c0
+F23;04-maquettes/vues/messages360.jpg;Capture · Facture en mode sombre;À valider;;0.1;79910;fc67bb6a81d6cfca92fe18a32232ac021a4e9a5467f74c7e81e5caefa453c3c8
+F24;04-maquettes/vues/return390.jpg;Capture · Contrôle du retour;À valider;;0.1;125491;8f98bc9a981688827e6ea3ac02c22d7ec947d6000c267e215a5cf320014c06bb
+F25;04-maquettes/vues/review390.jpg;Capture · Accord de fractionnement;À valider;;0.1;180311;c66789aa4e028123b6bcffd0255d0d36490fe665effca287dbea2bc7e740733e
+F26;04-maquettes/vues/seller390.jpg;Capture · Calcul du prix vendeur;À valider;;0.1;144430;b103bee52e5e6ffbea9f8105fa24bf7e7446a42a51c64f5f014adbb1f0028a78
+F27;05-recette/cloture-2026-12-24.csv;Exemple de rapprochement à deux vendeurs;À valider;;0.1;422;cea52c8a0223523df05923490692903173e3b607dded50fe960a73a51217faf6
+F28;05-recette/grille-v3.csv;Matrice de 32 tarifs fictifs, aller et retour;À valider;;0.1;1275;18fd577a2d00c83936ebcf1b70be4d9008f79ddafbb057bbf7b924bfe80c6bee
+F29;05-recette/journee.py;Calcul des tarifs et du rapport de journée;À valider;;0.1;3671;48892db5342b041f94f908ff72c0f5894207b31f197f4a9ca42a8e76a546094d
+F30;05-recette/recette.csv;35 critères de recette et état des vérifications;À valider;;0.1;5304;053382c0869719f1826c901dae22c0068057aaccfb8c459da276c02e954247e6
+F31;05-recette/regles.py;Simulateur de cotation, répartition et solde;À valider;;0.1;7330;6a39bb9bbc949d3d5a2774a5476fa4fe8130fd941242dce619ea9d09dca1feba
+F32;05-recette/test_maquettes.py;8 tests fonctionnels du prototype;À valider;;0.1;4672;094bd4d794c0bb58feb48d926484383b54edaf84a1def1d2fc6ff906d9c7ae4e
+F33;05-recette/test_regles.py;21 tests de calcul et rapprochement;À valider;;0.1;4866;d1aca17b49572d8c6f3d436eae5dad59a3d61cef7b300d1166ab2c9068afe78c
+F34;05-recette/test_schema.py;3 contrôles PostgreSQL, dont la concurrence;À valider;;0.1;4171;e713ed677475aba987bb3601cc45c63a2c43babb369c932d236ce6830159c031
+F35;06-livraison/contexte.md;Contexte pour la prochaine session de travail;À valider;;0.1;4771;5748092e7e9a4a8085121c5460e437d367db02388ffc66d7e6c95e3f72207bdb
+F36;06-livraison/verification.md;Portée des contrôles et procédure de reproduction;À valider;;0.1;3859;61ee6a58e4c6d7c68b282ef6892701e6501eb9eb284714f7e36189b8a9978521

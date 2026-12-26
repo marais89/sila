@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="926" height="590" viewBox="0 0 926 590" role="img"><title>Cycle de la livraison et des fonds, par vendeur</title>
+    <defs><marker id="t" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#287363"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/><g text-anchor="middle" font-family="Inter, Arial, sans-serif">
+<rect x="7" y="8" width="256" height="94" rx="17" fill="#eff3f2"/>
+<text x="135" y="49" font-size="21.0" font-weight="680" fill="#113d34">Réserves confirmées</text>
+<text x="135" y="76" font-size="17.0" fill="#354f49">Avant confirmation finale</text>
+<rect x="335" y="8" width="256" height="94" rx="17" fill="#073e35"/>
+<text x="463" y="49" font-size="21.0" font-weight="680" fill="#ffffff">Livraison</text>
+<text x="463" y="76" font-size="17.0" fill="#ceede2">Une ligne par expédition</text>
+<rect x="663" y="8" width="256" height="94" rx="17" fill="#eff3f2"/>
+<text x="791" y="49" font-size="21.0" font-weight="680" fill="#113d34">Contrôle refusé</text>
+<text x="791" y="76" font-size="17.0" fill="#354f49">Livraison impossible</text>
+<rect x="7" y="168" width="256" height="94" rx="17" fill="#def4e7"/>
+<text x="135" y="209" font-size="21.0" font-weight="680" fill="#074e3b">Accord de l’acheteur</text>
+<text x="135" y="236" font-size="17.0" fill="#1d5948">Validation explicite</text>
+<rect x="335" y="168" width="256" height="94" rx="17" fill="#def4e7"/>
+<text x="463" y="209" font-size="21.0" font-weight="680" fill="#074e3b">Réception</text>
+<text x="463" y="236" font-size="17.0" fill="#1d5948">Copie dans le fil privé</text>
+<rect x="663" y="168" width="256" height="94" rx="17" fill="#ffedcb"/>
+<text x="791" y="209" font-size="21.0" font-weight="680" fill="#643800">Non-validation</text>
+<text x="791" y="236" font-size="17.0" fill="#754914">Refus ou absence constatés</text>
+<rect x="7" y="328" width="256" height="94" rx="17" fill="#eff3f2"/>
+<text x="135" y="369" font-size="21.0" font-weight="680" fill="#113d34">Versement confirmé</text>
+<text x="135" y="396" font-size="17.0" fill="#354f49">Vendeur et transporteur</text>
+<rect x="335" y="328" width="256" height="94" rx="17" fill="#ffedcb"/>
+<text x="463" y="369" font-size="21.0" font-weight="680" fill="#643800">Litige ouvert</text>
+<text x="463" y="396" font-size="17.0" fill="#754914">Geler les montants</text>
+<rect x="663" y="328" width="256" height="94" rx="17" fill="#eff3f2"/>
+<text x="791" y="369" font-size="21.0" font-weight="680" fill="#113d34">Retour documenté</text>
+<text x="791" y="396" font-size="17.0" fill="#354f49">Preuves et quarantaine</text>
+<rect x="335" y="488" width="256" height="94" rx="17" fill="#eff3f2"/>
+<text x="463" y="529" font-size="21.0" font-weight="680" fill="#113d34">Examen des preuves</text>
+<text x="463" y="556" font-size="17.0" fill="#354f49">Responsabilité et recours</text>
+<rect x="663" y="488" width="256" height="94" rx="17" fill="#073e35"/>
+<text x="791" y="529" font-size="21.0" font-weight="680" fill="#ffffff">Régularisation</text>
+<text x="791" y="556" font-size="17.0" fill="#ceede2">Parts 50/50 et restitution</text>
+<path d="M263 55L333 55" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M591 55L661 55" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M791 102L791 166" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M791 262L791 326" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M463 102L463 166" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M335 215L265 215" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M463 262L463 326" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M135 262L135 326" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M463 422L463 486" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M663 375L593 375" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M791 422L791 486" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/>
+<path d="M591 535L661 535" stroke="#287363" stroke-width="2.8" fill="none" marker-end="url(#t)"/></g></svg>

@@ -1,0 +1,36 @@
+Cas;Domaine;Précondition et action;Résultat attendu;Niveau de preuve actuel;Page
+ACC-01;Accès public;Consulter le marché puis ouvrir un lot sans compte;Lecture du marché et invitation à se connecter pour acheter;Maquette;4
+ACC-02;Autorisations;Un particulier appelle la publication d’un lot;Refus serveur sans création de lot;À tester sur API;4
+ACC-03;Contrôle objet;Un autre compte demande la facture et le flux privé de son voisin;Aucune donnée révélée et accès journalisé;À tester sur API;24
+ACC-04;Professionnel;Une entreprise tente de prendre son offre ou celle d’une entité liée;Blocage de l’auto-achat et revue des liens de contrôle;Calcul sur l’auto-achat simple seulement;4
+CAT-01;Vendeur;Publier sans autorisation ou avec document expiré;Conserver en contrôle et expliquer le blocage;À tester sur API;5
+CAT-02;Images;Importer un média ne correspondant pas aux formats permis;Quarantaine et aucune diffusion publique;À tester en intégration;25
+CAT-03;Traçabilité;Rappeler un lot réparti entre plusieurs acheteurs;Geler les départs et isoler tous les destinataires concernés;Exercice terrain à prévoir;17
+PRX-01;Paliers;Comparer A pour 40 puis 50 puis 100 kg;2,500 puis 2,400 puis 2,350 TND par kg;Test Python;7
+PRX-02;Indexation;Indice absent ou variation strictement supérieure à 10 %;Suspendre la cotation indexée;Test Python;7
+PRX-03;Indice;Pondérer les trois transactions de l’exemple puis simuler un seul vendeur;2,400 puis indice non publiable;Test Python;6
+ORD-01;Limite;Sur A demander 100 kg à 2,350 et 18 TND de port;Exécutable même avec coût livré supérieur à 2,350 par kg;Test Python;14
+ORD-02;Limite;Placer 100 kg à 2,349 sur A puis annuler;Attente puis restitution intégrale de la réserve;Test navigateur;14
+ORD-03;Quantités;Un acheteur demande 250 kg sans accord de fractionnement;Aucune exécution et proposition de plan;Test navigateur et Python;15
+ORD-04;Plan consenti;Accepter 200 kg A et 50 kg B;Deux lignes pour 621,500 TND et deux parcours indépendants;Test navigateur et Python;15
+ORD-05;Limite par ligne;Accepter la recherche sur deux vendeurs avec plafond 2,399;Plan refusé car B vaut 2,400;Test Python;15
+ORD-06;Concurrence;Deux demandes de 150 kg arrivent sur 200 kg;Une modification réussit et il reste 50 kg;Deux connexions PostgreSQL sur table réduite;20
+ORD-07;Relance;Rejouer une confirmation identique après perte de la réponse;Même exécution et même référence de réserve;À tester avec prestataire;20
+TRP-01;Grille;Délégation de retour absente ou tranche dupliquée;Bloquer la publication ou la vente affectée et signaler le trou;Calcul simple du tarif absent et revue à compléter;10
+TRP-02;Grille;Proposer un tarif futur de 19,000 et publier par un deuxième agent;Les nouvelles offres prennent la v4 et le passé reste en v3;Publication simulée et rôles réels à tester;10
+PAY-01;Fonds;Demander une réserve de 253,000 avec 252,999 disponibles;Refus sans consommation de stock ni solde négatif;Test Python du solde;11
+PAY-02;Validation;Signaler la réception sans confirmer la conformité;Facture disponible et aucun versement au vendeur;Test navigateur;12
+PAY-03;Rejeu;Déclencher deux fois la libération de la même ligne;Un seul versement et aucune somme résiduelle sur la ligne;Test Python de la projection;11
+PAY-04;Partenaire;Virement sans référence ou double confirmation par carte;Aucun crédit incertain ou dupliqué;À tester avec prestataire;11
+PAY-05;Garantie;Le vendeur n’a pas les fonds de retour disponibles;Refuser l’engagement tant que la garantie manque;À tester avec prestataire;11
+RET-01;Retour;Aller 18 et inverse 12 sur 100 kg de A;15 chacun et restitution acheteur de 238 TND;Tests Python et navigateur;13
+RET-02;Non-conformité;Un client particulier signale un produit non conforme;Retenue standard suspendue et ouverture d’une revue;Test navigateur;27
+RET-03;Score;L’absence du client est la seule preuve au dossier;Aucune baisse du score vendeur;Cas simulable et contrôle métier à valider;13
+RET-04;Révision;Inverser une décision de responsabilité en appel;Une correction visible et aucun effacement de preuve;À tester sur API;27
+RET-05;Cas sanitaire;Le retour physique est incompatible avec le protocole de conservation;Isoler et saisir le responsable sanitaire;Recette terrain à prévoir;27
+DOC-01;Messagerie;Rejouer le même événement de réception;Une seule copie de la pièce par fil autorisé;Contrainte SQL et intégration à réaliser;17
+FIN-01;Clôture;Valider A et retourner B sur la même journée;502 acheteur et 8 vendeur financent 470 de marchandise et 40 de transport;Test Python et CSV;16
+FIN-02;Clôture;Arrêt du travailleur après création du fichier;Reprise sans duplication de la révision du jour;À tester sur service réel;16
+SEC-01;Récupération;Perte du deuxième facteur sur un compte avec réserves;Preuve d’identité et blocage des opérations risquées jusqu’à vérification;À tester sur service réel;24
+OPS-01;Reprise;Restaurer un instantané antérieur à un versement validé;Comparer aux confirmations du partenaire avant toute reprise;Exercice de continuité requis;34
+UX-01;Mobile;Parcourir sous 320, 390, 768 et 1280 pixels;Pas de débordement horizontal du document;Test navigateur;31

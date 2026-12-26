@@ -1,0 +1,33 @@
+﻿Départ;Arrivée;Service;Kg min exclus;Kg max inclus;TND
+Korba;La Marsa;Standard;0;100;18,000
+Korba;La Marsa;Standard;100;200;24,000
+Korba;La Marsa;Froid;0;100;23,000
+Korba;La Marsa;Froid;100;200;29,000
+La Marsa;Korba;Standard;0;100;12,000
+La Marsa;Korba;Standard;100;200;18,000
+La Marsa;Korba;Froid;0;100;17,000
+La Marsa;Korba;Froid;100;200;23,000
+Korba;Carthage;Standard;0;100;21,000
+Korba;Carthage;Standard;100;200;27,000
+Korba;Carthage;Froid;0;100;26,000
+Korba;Carthage;Froid;100;200;32,000
+Carthage;Korba;Standard;0;100;15,000
+Carthage;Korba;Standard;100;200;21,000
+Carthage;Korba;Froid;0;100;20,000
+Carthage;Korba;Froid;100;200;26,000
+Mornag;La Marsa;Standard;0;100;7,500
+Mornag;La Marsa;Standard;100;200;13,500
+Mornag;La Marsa;Froid;0;100;12,500
+Mornag;La Marsa;Froid;100;200;18,500
+La Marsa;Mornag;Standard;0;100;8,500
+La Marsa;Mornag;Standard;100;200;14,500
+La Marsa;Mornag;Froid;0;100;13,500
+La Marsa;Mornag;Froid;100;200;19,500
+Mornag;Carthage;Standard;0;100;10,500
+Mornag;Carthage;Standard;100;200;16,500
+Mornag;Carthage;Froid;0;100;15,500
+Mornag;Carthage;Froid;100;200;21,500
+Carthage;Mornag;Standard;0;100;11,500
+Carthage;Mornag;Standard;100;200;17,500
+Carthage;Mornag;Froid;0;100;16,500
+Carthage;Mornag;Froid;100;200;22,500
