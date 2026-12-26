@@ -1,0 +1,97 @@
+{% set lang='ar' if ar else 'fr' %}
+{% macro t(fr,arabic) -%}{{ arabic if ar else fr }}{%- endmacro %}
+{% set labels={'buyer': t('Acheteur','المشتري'), 'A':t('Vendeur A','البائع أ'), 'B':t('Vendeur B','البائع ب'), 'admin':t('Administration','الإدارة'),'courier':t('Livreur','الموزّع')} %}
+{% set stages={'assigned':t('À expédier','بانتظار الشحن'),'dispatched':t('En route','في الطريق'),'arrived':t('À destination','وصلت الشحنة'),'attempted':t('Premier passage','المحاولة الأولى'),'absent':t('Absence constatée','غياب المستلم'),'refused':t('Retour prévu','إرجاع مقرّر'),'isolated':t('Lot isolé','دفعة معزولة'),'review':t('À examiner','قيد المراجعة'),'returned':t('Retour prouvé','تم إثبات الإرجاع'),'recalled':t('Rappel sanitaire','سحب صحي'),'received':t('Reçu','تم الاستلام'),'compliant':t('Conforme','مطابقة'),'requested':t('Paiement en attente','الدفع معلّق'),'disputed':t('Litige','نزاع'),'paid':t('Réglé','مدفوعة'),'cancelled':t('Annulé','ملغاة')} %}
+{% macro hidden(kind,lot='') %}<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="lang" value="{{ lang }}"><input type="hidden" name="lot" value="{{ lot }}"><input type="hidden" name="kind" value="{{ kind }}">{% endmacro %}
+{% macro button(c,kind,title,cls='primary') %}<form method="post" action="/action">{{ hidden(kind,c.lot) }}<button data-action="{{kind}}" class="{{cls}}">{{ title }}</button></form>{% endmacro %}
+{% macro entry(c,kind,title,caption) %}<form method="post" action="/action">{{ hidden(kind,c.lot) }}<label>{{ caption }}<input required name="value" maxlength="240" autocomplete="off" dir="auto"></label><button data-action="{{ kind }}" class="primary">{{ title }}</button></form>{% endmacro %}
+{% macro money(n) %}<bdi dir="ltr">{{ n|money }} TND</bdi>{% endmacro %}
+<!doctype html>
+<html lang="{{lang}}" dir="{{ 'rtl' if ar else 'ltr' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{labels[role]}} · Sila</title><link rel="icon" href="/art/mark.svg"><link rel="stylesheet" href="/accounts.css"></head>
+<body>
+<a href="#result" class="skip">{{ t('Aller aux lots','الانتقال للدفعات') }}</a>
+<header><div class="wrap bar">
+<a class="brand" href="/?lang={{lang}}"><img src="/art/mark.svg" width="38" height="38" alt=""><bdi>sila</bdi></a>
+<span class="tag">{{t('Simulation locale','محاكاة محلية')}}</span>
+<a class="lang" href="?lang={{'fr' if ar else 'ar'}}" lang="{{'fr' if ar else 'ar'}}">{{t('العربية','Français')}}</a>
+</div></header>
+<main class="wrap">
+<section class="hero"><div>
+<p class="eyebrow">{{t('Commande fictive · 250 kg','طلب تجريبي · 250 كغ')}}</p>
+<h1>{{labels[role]}}</h1>
+<p>{{t('Tomates rondes · Classe I','طماطم مستديرة · صنف أول')}}</p></div>
+<div class="account">
+{% if wallet is not none %}<p>{{t('Solde disponible','الرصيد المتاح')}}</p><strong id="balance">{{ money(wallet) }}</strong>
+{% elif role=='courier' %}<p>{{t('Plage de contrôle simulée','نطاق المراقبة التجريبي')}}</p><strong><bdi dir="ltr">2 – 8 °C</bdi></strong>
+{% else %}<p>{{ t('Litiges sur la commande','نزاعات الطلب') }}</p><strong>{{ cards|selectattr('state','equalto','disputed')|list|length }} / 2</strong>{% endif %}
+</div></section>
+<form class="profiles" action="/action" method="post" aria-label="{{ t('Profils de démonstration','حسابات تجريبية') }}">{{ hidden('profile') }}
+{% for k in roles %}<button name="value" value="{{k}}" aria-pressed="{{'true' if role==k else 'false'}}">{{labels[k]}}</button>{% endfor %}
+</form>
+<section id="result" tabindex="-1">
+<div class="section-title"><h2>{{t('Ma tournée','جولتي') if role=='courier' else t('Suivi des lots','متابعة الدفعات')}}</h2><a href="?lang={{lang}}#result">{{t('Actualiser','تحديث')}}</a></div>
+{% if done %}<p role="status">{{t('Profil de démonstration sélectionné.','تم اختيار الحساب التجريبي.') if done=='profile' else t('Mise à jour enregistrée.','تم حفظ التغيير.')}}</p>{% endif %}
+<div class="grid">
+{% for c in cards %}
+{% set lot=c.lot %}
+{% set status=c.trip if c.state=='reserved' else c.state %}
+<article data-lot="{{lot}}">
+<div class="card-title"><img src="/art/{{'tomato' if lot=='A' else 'vine'}}.svg" alt="" width="90" height="70">
+<div><h3>{{t('Lot','الدفعة')}} {{lot}} · <bdi>{{c.qty}} kg</bdi></h3>
+<p>{{(t('Korba','قربة') if lot=='A' else t('Mornag','مرناق'))}} {{t('vers La Marsa','إلى المرسى')}}</p></div></div>
+<span class="pill {{status}}">{{stages.get(status,t('En cours','جارٍ التنفيذ'))}}</span>
+{% if role!='courier' %}
+<dl>
+<div><dt>{{t('Prix net / kg','السعر الصافي للكيلوغرام')}}</dt><dd>{{money(c.unit)}}</dd></div>
+<div><dt>{{t('Marchandise','البضاعة')}}</dt><dd>{{money(c.qty*c.unit)}}</dd></div>
+<div><dt>{{t('Transport aller','نقل الذهاب')}}</dt><dd>{{money(c.outbound)}}</dd></div>
+<div class="total"><dt>{{t('Montant livré','المجموع مع النقل')}}</dt><dd>{{money(c.total)}}</dd></div>
+<div><dt>{{t('Retour éventuel','تكلفة الإرجاع المحتمل')}}</dt><dd>{{money(c.inbound)}}</dd></div>
+</dl>
+{% else %}<p class="note">{{t('Chaque étape enregistre le poids prévu et une température fictive de 5 °C.','تُسجّل كل مرحلة الوزن المتوقع ودرجة حرارة تجريبية قدرها 5 درجات.')}}</p>{% endif %}
+{% if c.state=='recalled' %}<p class="warning">{{ t('Rappel sanitaire. Isolez le lot, sans retour physique.','سحب صحي. اعزل الدفعة دون إرجاعها.') }}</p>
+{% elif role=='courier' and c.state in ['reserved','received'] %}
+{% if c.trip=='assigned' %}{{button(c,'dispatch',t('Enregistrer le départ','تسجيل المغادرة'))}}
+{% elif c.trip=='dispatched' %}{{button(c,'arrival',t("Signaler l’arrivée","تسجيل الوصول"))}}
+{% elif c.trip in ['arrived','attempted'] %}
+{% if c.state=='reserved' %}{{button(c,'absence',t('Constater une absence','تسجيل الغياب'),'soft')}}{% endif %}
+{{button(c,'refusal',t('Noter le refus ordinaire','تسجيل رفض عادي'),'soft')}}
+{% elif c.trip in ['refused','absent'] %}{{button(c,'return',t('Confirmer la preuve de retour','تأكيد إثبات الإرجاع'))}}{% endif %}
+{% elif role=='buyer' %}
+{% if c.state=='reserved' and c.trip=='arrived' %}{{button(c,'receive',t('Confirmer la réception','تأكيد الاستلام'))}}
+{% elif c.state=='reserved' %}<p class="note">{{t('Le livreur doit enregistrer l’arrivée avant la réception.','يسجّل الموزّع الوصول قبل الاستلام.')}}</p>
+{% elif c.state=='received' %}{{button(c,'accept',t('Valider la conformité','تأكيد المطابقة'))}}
+{% elif c.state=='compliant' %}{{button(c,'pay',t('Autoriser le versement','السماح بالدفع') ~ ' · ' ~ money(c.total))}}{% endif %}
+{% if c.state in ['received','compliant','review'] %}<details><summary>{{t('Signaler un écart','التبليغ عن اختلاف')}}</summary>{{entry(c,'dispute',t('Ouvrir un litige','فتح نزاع'),t('Motif fictif','سبب تجريبي'))}}</details>{% endif %}
+{% elif role==lot %}
+<details><summary>{{t('Prochaine offre','العرض القادم')}} · {{money(c.price)}}</summary>
+<form method="post" action="/action">{{hidden('offer',lot)}}<label>{{t('Brouillon en millimes par kg','مسودة بالمليم للكيلوغرام')}}<input type="number" name="value" value="{{c.price}}" required min="1" max="1000000"></label>
+<p class="note">{{t('Le prix de cette commande reste inchangé.','لن يتغيّر سعر هذا الطلب.')}}</p>
+<button class="primary">{{t('Enregistrer le brouillon','حفظ المسودة')}}</button></form></details>
+{% elif role=='admin' %}
+{% if c.state not in ['paid','returned','cancelled'] %}<details><summary>{{t('Rappel sanitaire','سحب صحي')}}</summary>
+<form action="/action" method="post">{{hidden('recall',lot)}}<label class="check"><input type="checkbox" required name="value" value="confirm">{{t('Isoler ce lot et bloquer le retour physique.','عزل الدفعة ومنع إرجاعها.')}}</label><button class="danger">{{t('Déclencher le rappel','بدء السحب')}}</button></form></details>{% endif %}
+{% endif %}
+{% if c.invoice %}<a class="doc" href="/invoice/{{c.invoice}}" download>{{t('Télécharger la facture fictive','تنزيل الفاتورة التجريبية')}} · JSON</a>{% endif %}
+{% if c.history %}
+<h4>{{t('Dossier du litige','ملف النزاع')}}</h4>
+<ol>{% for item in c.history %}
+<li>{% if item.kind=='decided' %}{{t('Responsabilité','المسؤولية')}} · {{ {'buyer':labels.buyer,'seller':labels[lot],'none':t('Non établie','غير مثبتة')}[item.responsible] }}
+{% else %}{{ t('Recours','طعن') if item.kind=='appealed' else t('Signalement','بلاغ') }} · <bdi>{{item.proof}}</bdi>{% endif %}</li>{% endfor %}</ol>
+{% if c.state=='disputed' and role=='admin' and c.history[-1].kind!='decided' %}
+<form method="post" action="/action">{{hidden('decide',lot)}}<label>{{t('Responsabilité après contrôle fictif','المسؤولية بعد المراجعة التجريبية')}}<select name="value"><option value="none">{{t('Non établie','غير مثبتة')}}</option><option value="seller">{{labels[lot]}}</option><option value="buyer">{{labels.buyer}}</option></select></label>
+<button class="primary">{{t('Consigner la décision','تسجيل القرار')}}</button></form>
+{% elif c.state=='disputed' and role in ['buyer',lot] and c.history[-1].kind=='decided' %}{{entry(c,'appeal',t('Faire appel','تقديم طعن'),t('Nouvel élément fictif','دليل تجريبي جديد'))}}{% endif %}
+{% endif %}
+{% if role in ['buyer',lot] %}
+<details><summary>{{t('Messages privés','الرسائل الخاصة')}} · {{c.messages|length}}</summary>
+{% for own,body in c.messages %}<p class="bubble {{'own' if own else ''}}"><bdi>{{body}}</bdi></p>{% endfor %}
+{{entry(c,'message',t('Envoyer','إرسال'),t('Message de test sans donnée personnelle','رسالة تجريبية دون بيانات شخصية'))}}</details>
+{% endif %}
+</article>
+{% endfor %}
+</div></section>
+<footer>{{t('Données fictives · Un scénario partagé entre les profils · Aucun versement réel','بيانات تجريبية · سيناريو مشترك بين الحسابات · لا مدفوعات حقيقية')}}</footer>
+</main></body></html>
